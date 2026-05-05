@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POPDOT Studio — 想いを、形に変える。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF3D8A;
+    --pink-soft:#FFDCE9;
+    --blue:#4A6CF7;
+    --blue-soft:#DCE3FF;
+    --lav:#B5A8FF;
+    --peach:#FFD3B8;
+    --orange:#FF7A3C;
+    --green:#C5F26C;
+    --yellow:#FFD93D;
+    --ink:#1A1530;
+    --ink-2:#5A5570;
+    --line:#E9E5DA;
+    --bg:#FCFAF7;
+    --bg-2:#F5F1E8;
+    --grad-cta:linear-gradient(95deg,#FF3D8A 0%,#FF7A3C 55%,#FFB347 100%);
+    --grad-pill:linear-gradient(95deg,#4A6CF7 0%,#7A5BFF 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Plus Jakarta Sans",system-ui,sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .en{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:.02em}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+
+  /* ============ NAV ============ */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(252,250,247,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.04)}
+  .nav-inner{display:flex;align-items:center;gap:28px;height:76px;max-width:1240px;margin:0 auto;padding:0 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;margin-right:auto}
+  .logo-mark{width:34px;height:34px;border-radius:12px;background:var(--grad-cta);position:relative;box-shadow:0 6px 18px -6px rgba(255,61,138,.6);flex-shrink:0}
+  .logo-mark::after{content:"";position:absolute;inset:8px 6px 6px 8px;border-radius:50%;background:#fff;opacity:.92;clip-path:polygon(60% 0,100% 40%,80% 100%,20% 90%,0 50%,30% 10%)}
+  .logo-name{font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+  .logo-tag{font-size:10px;color:var(--ink-2);letter-spacing:.18em;font-weight:700}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500}
+  .nav-links a{padding:6px 2px;transition:color .15s}
+  .nav-links a:hover{color:var(--pink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--grad-cta);color:#fff;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 8px 22px -8px rgba(255,61,138,.6);transition:transform .18s,box-shadow .18s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(255,61,138,.7)}
+  .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:#fff}
+
+  /* hamburger */
+  .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;cursor:pointer;padding:8px;border-radius:8px;transition:background .15s}
+  .nav-burger:hover{background:var(--bg-2)}
+  .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-mobile{display:none;position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--bg);padding:28px 24px;flex-direction:column;gap:4px;z-index:49;overflow-y:auto}
+  .nav-mobile.open{display:flex}
+  .nav-mobile a{font-size:18px;font-weight:600;padding:14px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav-mobile a:last-child{border-bottom:none;margin-top:16px;background:var(--grad-cta);color:#fff;border-radius:999px;text-align:center;padding:18px;font-size:16px}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;padding:64px 0 100px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--ink-2);margin-bottom:28px}
+  .eyebrow .bar{width:36px;height:2px;background:var(--ink);border-radius:2px}
+  h1.h-hero{font-size:74px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+  h1.h-hero .accent{position:relative;display:inline-block;color:var(--pink)}
+  h1.h-hero .accent::before{content:"";position:absolute;left:-6px;right:-6px;bottom:6px;height:18px;background:var(--yellow);z-index:-1;border-radius:4px;transform:rotate(-1.5deg)}
+  h1.h-hero em{font-style:normal;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-lede{margin-top:28px;font-size:16px;line-height:2;color:var(--ink-2);max-width:480px}
+  .hero-lede b{color:var(--ink);font-weight:700}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--grad-cta);color:#fff;box-shadow:0 14px 34px -10px rgba(255,61,138,.55)}
+  .btn-primary:hover{box-shadow:0 18px 40px -8px rgba(255,61,138,.7)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn .arr{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:14px}
+  .btn-ghost .arr{background:var(--ink);color:#fff}
+  .hero-stats{display:flex;gap:32px;margin-top:42px;align-items:center;flex-wrap:wrap}
+  .stat{display:flex;align-items:center;gap:12px}
+  .stat-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+  .stat-icon.pk{background:var(--pink-soft);color:var(--pink)}
+  .stat-icon.bl{background:var(--blue-soft);color:var(--blue)}
+  .stat-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;line-height:1}
+  .stat-lbl{font-size:11px;color:var(--ink-2);letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+
+  /* hero stage */
+  .stage{position:relative;height:600px}
+  .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px;color:#fff;box-shadow:0 12px 28px -10px rgba(0,0,0,.25);z-index:6;letter-spacing:.04em}
+  .chip.pk{background:var(--pink);top:20px;left:130px;transform:rotate(-4deg)}
+  .chip.bl{background:var(--blue);top:0;right:40px;transform:rotate(5deg)}
+  .chip.gr{background:#1A1530;color:var(--green);bottom:40px;left:280px;transform:rotate(-3deg)}
+  .photo-card{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -22px rgba(26,21,48,.35),0 0 0 6px #fff;background:#fff}
+  .photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-meeting{width:340px;height:240px;top:60px;right:0;transform:rotate(2.5deg);z-index:3}
+  .photo-mobile{width:200px;height:300px;top:230px;left:30px;transform:rotate(-5deg);z-index:4}
+  .photo-sketch{width:260px;height:200px;bottom:30px;right:60px;transform:rotate(-3deg);z-index:5}
+  .photo-badge{position:absolute;top:14px;left:14px;padding:7px 14px;border-radius:999px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.14em;color:#fff;line-height:1.2;text-align:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+  .photo-badge.dk{background:#1A1530}
+  .photo-badge.pk{background:var(--pink)}
+  .photo-badge.bl{background:var(--blue)}
+  .photo-meeting .photo-badge{top:auto;bottom:16px;left:auto;right:16px}
+  .scroll-ind{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:"Plus Jakarta Sans";font-size:10px;letter-spacing:.3em;color:var(--ink-2);font-weight:700}
+  .scroll-ind .dot{width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+
+  /* deco */
+  .deco{position:absolute;pointer-events:none;z-index:1}
+  .d-hero-1{top:60px;right:-40px;width:260px;opacity:.85}
+  .d-hero-2{top:380px;left:-60px;width:200px;opacity:.7}
+  .d-hero-3{top:30px;left:380px;width:140px;opacity:.55}
+  .d-hero-4{bottom:-30px;left:540px;width:160px;opacity:.7}
+  .d-hero-5{top:120px;right:280px;width:36px}
+  .d-hero-6{top:60px;left:560px;width:48px}
+  .d-hero-7{bottom:80px;right:60px;width:130px;opacity:.85}
+  .d-hero-8{bottom:-40px;right:-30px;width:280px;opacity:.6}
+  .d-svc-1{top:40px;right:-80px;width:280px;opacity:.6;transform:rotate(20deg)}
+  .d-svc-2{bottom:-40px;left:-60px;width:220px;opacity:.55}
+  .d-svc-3{top:-20px;left:30%;width:60px}
+  .d-wk-1{top:80px;right:-40px;width:240px;opacity:.7}
+  .d-wk-2{bottom:60px;left:-50px;width:180px;opacity:.7}
+  .d-wk-3{top:300px;left:46%;width:60px;opacity:.7}
+  .d-str-1{top:-20px;right:-20px;width:280px;opacity:.55;transform:rotate(40deg)}
+  .d-str-2{bottom:-30px;left:-80px;width:240px;opacity:.5}
+  .d-pri-1{top:60px;left:-100px;width:280px;opacity:.55}
+  .d-pri-2{top:-30px;right:-40px;width:160px;opacity:.7}
+  .d-pri-3{bottom:-30px;right:200px;width:110px;opacity:.7}
+  .d-faq-1{top:120px;right:-40px;width:200px;opacity:.6}
+  .d-faq-2{bottom:80px;left:-60px;width:220px;opacity:.55}
+  .d-cta-1{top:-60px;right:-60px;width:260px;opacity:.4;mix-blend-mode:overlay}
+  .d-cta-2{bottom:-80px;left:-60px;width:280px;opacity:.5;mix-blend-mode:soft-light}
+  .d-cta-3{top:30px;left:30%;width:54px}
+  .d-cta-4{bottom:30px;right:30%;width:42px}
+
+  /* ============ SECTION HEADER ============ */
+  .sec-head{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:end;margin-bottom:56px;position:relative;z-index:2}
+  .sec-title{font-size:42px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+  .sec-title .en{display:block;font-size:13px;color:var(--pink);font-weight:700;letter-spacing:.24em;margin-bottom:12px;font-family:"Plus Jakarta Sans"}
+  .sec-lede{color:var(--ink-2);font-size:15px;line-height:1.95;max-width:560px;justify-self:end}
+
+  /* ============ SERVICES ============ */
+  .services{padding:120px 0;position:relative;background:var(--bg)}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px 26px;display:flex;flex-direction:column;gap:18px;transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(26,21,48,.18)}
+  .svc-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;color:var(--ink-2);letter-spacing:.12em}
+  .svc-art{height:120px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+  .svc-art img{width:78px;height:78px;object-fit:contain}
+  .svc:nth-child(1) .svc-art{background:#FFF1F6}
+  .svc:nth-child(2) .svc-art{background:#EFF2FF}
+  .svc:nth-child(3) .svc-art{background:#F4F0FF}
+  .svc:nth-child(4) .svc-art{background:#FFF4E8}
+  .svc h3{font-size:22px;font-weight:800;letter-spacing:-.005em}
+  .svc p{font-size:13px;line-height:1.85;color:var(--ink-2)}
+  .svc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .svc .tag{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+
+  /* ============ WORKS ============ */
+  .works{padding:120px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .works .sec-title .en{color:var(--blue)}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2}
+  .work{background:#fff;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:18px;overflow:hidden;transition:transform .25s ease}
+  .work:hover{transform:translateY(-4px)}
+  .work-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;align-self:flex-start}
+  .work:nth-child(1) .work-tag{background:#1A1530;color:#fff}
+  .work:nth-child(2) .work-tag{background:var(--blue);color:#fff}
+  .work:nth-child(3) .work-tag{background:var(--pink);color:#fff}
+  .work-thumb{height:200px;border-radius:18px;overflow:hidden;position:relative}
+  .th-photo{background:#1A1530}
+  .th-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .th-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);pointer-events:none}
+  .th-overlay-label{position:absolute;left:14px;bottom:14px;color:#fff;font-family:"Plus Jakarta Sans";font-weight:700;font-size:10px;letter-spacing:.18em;z-index:2}
+  .work h4{font-size:18px;font-weight:800;line-height:1.4}
+  .work p{font-size:13px;line-height:1.8;color:var(--ink-2)}
+  .work-kpi{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(95deg,var(--pink),#FF7A3C);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;align-self:flex-start;letter-spacing:.04em}
+  .work-kpi.bl{background:var(--blue)}
+  .work-kpi.dk{background:#1A1530}
+
+  /* ============ STRENGTHS ============ */
+  .strengths{padding:120px 0;background:var(--bg);position:relative;overflow:hidden}
+  .str-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;z-index:2}
+  .str{background:#fff;border-radius:28px;padding:36px 30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+  .str-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:84px;letter-spacing:-.04em;line-height:1;color:var(--bg-2);position:absolute;right:24px;top:18px;z-index:0}
+  .str-badge{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;position:relative;z-index:1}
+  .str:nth-child(1) .str-badge{background:var(--pink-soft)}
+  .str:nth-child(2) .str-badge{background:var(--blue-soft)}
+  .str:nth-child(3) .str-badge{background:#E8FFC8}
+  .str h3{font-size:24px;font-weight:800;line-height:1.4;position:relative;z-index:1}
+  .str p{font-size:13px;line-height:1.95;color:var(--ink-2);position:relative;z-index:1}
+  .str-hl{font-size:11px;font-weight:700;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--bg-2);border-radius:999px;align-self:flex-start;position:relative;z-index:1}
+  .str-hl .pip{width:6px;height:6px;border-radius:50%;background:var(--pink)}
+  .str:nth-child(2) .str-hl .pip{background:var(--blue)}
+  .str:nth-child(3) .str-hl .pip{background:#5A8800}
+
+  /* ============ PRICING ============ */
+  .pricing{padding:120px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .pri-grid{display:grid;grid-template-columns:280px repeat(3,1fr);gap:20px;align-items:stretch;position:relative;z-index:2}
+  .pri-intro{padding:24px 0;display:flex;flex-direction:column;gap:18px;justify-content:center}
+  .pri-intro h2{font-size:38px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .pri-intro h2 .en{display:block;font-size:13px;color:var(--pink);font-weight:700;letter-spacing:.24em;margin-bottom:12px}
+  .pri-intro p{font-size:13px;line-height:2;color:var(--ink-2)}
+  .plan{background:#fff;border-radius:28px;padding:34px 28px;display:flex;flex-direction:column;gap:18px;border:1.5px solid transparent;position:relative}
+  .plan.feat{border-color:var(--pink);box-shadow:0 30px 60px -32px rgba(255,61,138,.4)}
+  .plan-flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad-cta);color:#fff;padding:6px 18px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+  .plan-tier{font-family:"Plus Jakarta Sans";font-weight:800;font-size:14px;letter-spacing:.16em;color:var(--ink-2)}
+  .plan.feat .plan-tier{color:var(--pink)}
+  .plan-name{font-size:24px;font-weight:800;letter-spacing:-.005em}
+  .plan-price{font-family:"Plus Jakarta Sans";font-weight:800;font-size:38px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:4px}
+  .plan-price .yen{font-size:18px}
+  .plan-price .from{font-size:14px;font-weight:600;color:var(--ink-2)}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .plan li{font-size:13px;display:flex;gap:10px;align-items:flex-start;line-height:1.6;color:var(--ink-2)}
+  .plan li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--pink-soft);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 6.2 5 8l4-5' stroke='%23FF3D8A' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:center;flex-shrink:0;margin-top:2px}
+  .plan.feat li::before{background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 6.2 5 8l4-5' stroke='%23FF3D8A' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");box-shadow:0 0 0 1.5px var(--pink)}
+
+  /* ============ FAQ ============ */
+  .faq{padding:120px 0;background:var(--bg);position:relative}
+  .faq-grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start;position:relative;z-index:2}
+  .faq-list{display:flex;flex-direction:column;gap:14px}
+  .qa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:grid;grid-template-columns:32px 220px 1fr 32px;gap:20px;align-items:center;transition:border-color .2s ease;cursor:pointer}
+  .qa:hover{border-color:var(--ink)}
+  .qa .qmark{width:32px;height:32px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;color:var(--ink-2);font-size:13px}
+  .qa .q{font-size:15px;font-weight:700}
+  .qa .a{font-size:13px;color:var(--ink-2);line-height:1.7}
+  .qa .plus{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px;transition:transform .25s,background .25s,color .25s;justify-self:end}
+  .qa.open .plus{transform:rotate(45deg);background:var(--ink);color:#fff}
+  .qa.open{border-color:var(--ink)}
+
+  /* ============ FINAL CTA ============ */
+  .cta{padding:120px 0 140px;background:var(--bg);position:relative;overflow:hidden}
+  .cta-card{background:var(--grad-cta);border-radius:36px;padding:56px 64px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,61,138,.45)}
+  .cta-photo{width:160px;height:160px;border-radius:50%;background-image:radial-gradient(circle at 35% 35%,#fff,transparent 60%),linear-gradient(165deg,#FFB89F,#FF7A3C);position:relative;overflow:hidden;flex-shrink:0;border:6px solid #fff}
+  .cta-photo::after{content:"";position:absolute;left:25%;top:55%;width:50%;height:30%;background:rgba(26,21,48,.4);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .cta-text h2{font-size:36px;font-weight:800;line-height:1.3;letter-spacing:-.005em}
+  .cta-text p{margin-top:12px;font-size:14px;opacity:.92;line-height:1.7}
+  .cta-btn{display:inline-flex;align-items:center;gap:14px;padding:22px 32px;background:var(--blue);color:#fff;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.3);white-space:nowrap;transition:transform .18s,box-shadow .18s}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -10px rgba(0,0,0,.4)}
+  .cta-btn .ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:16px}
+  .cta-meta{margin-top:18px;display:flex;gap:18px;font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.95;flex-wrap:wrap}
+  .cta-meta .pip{display:inline-flex;align-items:center;gap:6px}
+  .cta-meta .pip::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+
+  /* ============ FOOTER ============ */
+  footer{background:#1A1530;color:#fff;padding:64px 0 40px}
+  .ft-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:48px}
+  .ft h5{font-size:11px;letter-spacing:.2em;font-weight:800;color:rgba(255,255,255,.5);margin-bottom:18px}
+  .ft ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px;color:rgba(255,255,255,.85)}
+  .ft .logo-name{color:#fff}
+  .ft p.t{font-size:13px;line-height:2;color:rgba(255,255,255,.7);margin-top:18px;max-width:320px}
+  .ft-bot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+
+  /* ============ RESPONSIVE: 1024px ============ */
+  @media(max-width:1024px){
+    h1.h-hero{font-size:60px}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .str-grid{grid-template-columns:repeat(2,1fr)}
+    .pri-grid{grid-template-columns:1fr 1fr;row-gap:32px}
+    .pri-intro{grid-column:1/-1;flex-direction:row;align-items:flex-end;justify-content:space-between;padding:0}
+    .pri-intro h2{font-size:32px}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .sec-head{grid-template-columns:220px 1fr;gap:32px}
+  }
+
+  /* ============ RESPONSIVE: 768px ============ */
+  @media(max-width:768px){
+    .wrap{padding:0 20px}
+    .nav-inner{padding:0 20px}
+
+    /* nav */
+    .nav-links,.nav-cta{display:none}
+    .nav-burger{display:flex}
+
+    /* hero */
+    .hero{padding:40px 0 64px}
+    .hero-grid{grid-template-columns:1fr}
+    h1.h-hero{font-size:48px;line-height:1.1}
+    .hero-lede{font-size:14px}
+    .hero-lede br{display:none}
+    .stage{display:none}
+    .hero-stats{gap:20px}
+    .stat-num{font-size:18px}
+
+    /* sections */
+    .services,.works,.strengths,.pricing,.faq,.cta{padding:80px 0}
+
+    /* sec-head */
+    .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:40px}
+    .sec-lede{justify-self:start;max-width:100%}
+    .sec-title{font-size:34px}
+
+    /* grids → 1col */
+    .svc-grid{grid-template-columns:1fr}
+    .work-grid{grid-template-columns:1fr}
+    .str-grid{grid-template-columns:1fr}
+    .str-num{font-size:60px}
+    .pri-grid{grid-template-columns:1fr;row-gap:24px}
+    .pri-intro{flex-direction:column;align-items:flex-start}
+
+    /* faq: 4col → 3col (answer hidden) */
+    .faq-grid{grid-template-columns:1fr;gap:32px}
+    .qa{grid-template-columns:32px 1fr 32px;gap:12px}
+    .qa .a{display:none}
+
+    /* cta */
+    .cta{padding:60px 0 80px}
+    .cta-card{grid-template-columns:1fr;gap:24px;padding:40px 28px;text-align:center}
+    .cta-photo{margin:0 auto}
+    .cta-btn{justify-content:center;width:100%;font-size:14px;padding:18px 24px}
+    .cta-meta{justify-content:center}
+    .cta-text h2{font-size:26px}
+
+    /* footer */
+    .ft-grid{grid-template-columns:1fr;gap:32px}
+    .ft-bot{flex-direction:column;gap:8px;text-align:center}
+  }
+
+  /* ============ RESPONSIVE: 480px ============ */
+  @media(max-width:480px){
+    h1.h-hero{font-size:40px}
+    .btn{font-size:13px;padding:15px 22px}
+    .hero-cta{flex-direction:column}
+    .hero-cta .btn{justify-content:center}
+    .plan-price{font-size:30px}
+    .cta-text h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span>
+        <span class="logo-name">POPDOT</span>
+        <span class="logo-tag">&nbsp; STUDIO</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="services.html">サービス</a>
+      <a href="works.html">制作実績</a>
+      <a href="strength.html">私たちの強み</a>
+      <a href="about.html">会社概要</a>
+    </div>
+    <a href="#cta" class="nav-cta"><span class="dot"></span>無料相談はこちら</a>
+    <button class="nav-burger" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" role="dialog" aria-label="ナビゲーション">
+    <a href="services.html">サービス</a>
+    <a href="works.html">制作実績</a>
+    <a href="strength.html">私たちの強み</a>
+    <a href="about.html">会社概要</a>
+    <a href="#cta">無料相談はこちら</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <img class="deco d-hero-1" src="assets/blob-pink.png" alt="">
+  <img class="deco d-hero-2" src="assets/line-pink.png" alt="">
+  <img class="deco d-hero-3" src="assets/circle-overlap.png" alt="">
+  <img class="deco d-hero-4" src="assets/dumbbell-blue.png" alt="">
+  <img class="deco d-hero-5" src="assets/star-purple.png" alt="">
+  <img class="deco d-hero-6" src="assets/sparkle-yellow.png" alt="">
+  <img class="deco d-hero-7" src="assets/blob-orange.png" alt="">
+  <img class="deco d-hero-8" src="assets/halftone-pink.png" alt="">
+
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="bar"></span><span class="en">BRAND × PRODUCT × DESIGN</span></div>
+        <h1 class="h-hero">
+          想いを、<br>
+          <span class="accent">"ちゃんと"</span> 伝わる<br>
+          <em>カタチ</em>に。
+        </h1>
+        <p class="hero-lede">
+          <b>POPDOT STUDIO</b> は、ブランド・LP・UI/UXを横断する<br>
+          スタートアップのためのデザインスタジオ。<br>
+          事業フェーズに伴走し、<b>立ち上がりから成長まで</b>を支えます。
+        </p>
+        <div class="hero-cta">
+          <a href="#cta" class="btn btn-primary"><span class="arr">→</span>30分の無料相談</a>
+          <a href="#works" class="btn btn-ghost"><span class="arr">→</span>資料3点セットを見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-icon pk">🚀</div>
+            <div>
+              <div class="stat-lbl">SUPPORTED</div>
+              <div class="stat-num">142社+</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon bl">⚡</div>
+            <div>
+              <div class="stat-lbl">FROM KICKOFF</div>
+              <div class="stat-num">最短2週間</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon pk" style="background:#E8FFC8;color:#5A8800">★</div>
+            <div>
+              <div class="stat-lbl">SATISFACTION</div>
+              <div class="stat-num">4.9 / 5.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <span class="chip pk">✦ Branding</span>
+        <span class="chip bl">UI / UX ✦</span>
+        <span class="chip gr">Creative<br>Direction</span>
+        <div class="photo-card photo-meeting">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="チームでデザインを議論する様子">
+          <span class="photo-badge dk">CREATIVE<br>SESSION</span>
+        </div>
+        <div class="photo-card photo-mobile">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="モバイルアプリのプロトタイプを操作する様子">
+          <span class="photo-badge pk">UI / UX</span>
+        </div>
+        <div class="photo-card photo-sketch">
+          <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="デザイナーのスケッチワーク">
+          <span class="photo-badge bl">BRANDING</span>
+        </div>
+        <div class="scroll-ind"><span>SCROLL</span><span class="dot">↓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="service">
+  <img class="deco d-svc-1" src="assets/blob-lavender.png" alt="">
+  <img class="deco d-svc-2" src="assets/blob-peach.png" alt="">
+  <img class="deco d-svc-3" src="assets/star-pink.png" alt="">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="en">SERVICE</span>サービス紹介</h2>
+      <p class="sec-lede">事業の立ち上げから成長フェーズまで、ブランド・プロダクト・体験を一気通貫でデザインします。必要なフェーズに必要なだけ、伴走します。</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <span class="svc-num">/ 01</span>
+        <div class="svc-art"><img src="assets/blob-pink.png" alt=""></div>
+        <h3>ブランド設計</h3>
+        <p>市場・競合・顧客を起点に、事業の価値と意味を言語化。一貫したブランド体験を設計します。</p>
+        <div class="tags"><span class="tag">VI / Logo</span><span class="tag">Naming</span><span class="tag">Tone</span></div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">/ 02</span>
+        <div class="svc-art"><img src="assets/blob-blue.png" alt=""></div>
+        <h3>UI / UXデザイン</h3>
+        <p>ユーザーが迷わず、成果につながるUI/UXを設計。ダッシュボードやアプリにも対応。</p>
+        <div class="tags"><span class="tag">App</span><span class="tag">SaaS</span><span class="tag">Web App</span></div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">/ 03</span>
+        <div class="svc-art"><img src="assets/blob-lavender.png" alt=""></div>
+        <h3>LP / Web制作</h3>
+        <p>訴求の高いLP・コーポレートサイトでサービスの魅力を最大化。実装〜運用までワンストップ。</p>
+        <div class="tags"><span class="tag">LP</span><span class="tag">Corp</span><span class="tag">CMS</span></div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">/ 04</span>
+        <div class="svc-art"><img src="assets/blob-peach.png" alt=""></div>
+        <h3>クリエイティブ伴走</h3>
+        <p>継続的なデザイン支援で、事業の成長フェーズに合わせてブランドと体験をアップデート。</p>
+        <div class="tags"><span class="tag">Retainer</span><span class="tag">Ops</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS ===== -->
+<section class="works" id="works">
+  <img class="deco d-wk-1" src="assets/blob-blue.png" alt="">
+  <img class="deco d-wk-2" src="assets/dotgrid-purple.png" alt="">
+  <img class="deco d-wk-3" src="assets/sparkle-blue.png" alt="">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="en">WORKS</span>制作実績</h2>
+      <p class="sec-lede">スタートアップから上場企業まで、142社以上のブランド・プロダクトの立ち上げ・成長フェーズに伴走してきました。</p>
+    </div>
+    <div class="work-grid">
+      <div class="work">
+        <span class="work-tag">FINTECH</span>
+        <div class="work-thumb th-photo">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80" alt="Fintechアプリのモバイル画面">
+          <span class="th-overlay-label">TOTAL BALANCE / ¥ 2,481,920</span>
+        </div>
+        <h4>Fintechアプリのリブランディング</h4>
+        <p>ブランド刷新と情報設計の見直しで、信頼感と使いやすさを両立。</p>
+        <span class="work-kpi">CVR +28%</span>
+      </div>
+      <div class="work">
+        <span class="work-tag">SAAS</span>
+        <div class="work-thumb th-photo">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="SaaSダッシュボードの画面">
+          <span class="th-overlay-label">DASHBOARD / v2.0</span>
+        </div>
+        <h4>SaaSダッシュボードのUX改善</h4>
+        <p>情報設計とUIの再設計で、業務効率と満足度を同時に向上。</p>
+        <span class="work-kpi bl">滞在時間 1.6×</span>
+      </div>
+      <div class="work">
+        <span class="work-tag">D2C / BEAUTY</span>
+        <div class="work-thumb th-photo">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80" alt="D2Cコスメ商品のビジュアル">
+          <span class="th-overlay-label">SS / 2026 COLLECTION</span>
+        </div>
+        <h4>D2Cコスメブランドの立ち上げ</h4>
+        <p>ブランドの世界観をLP・パッケージで一貫させ、想起を最大化。</p>
+        <span class="work-kpi dk">指名検索 ×3.2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRENGTHS ===== -->
+<section class="strengths" id="strength">
+  <img class="deco d-str-1" src="assets/halftone-purple.png" alt="">
+  <img class="deco d-str-2" src="assets/blob-green.png" alt="">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="en">STRENGTH</span>私たちの<br>強み</h2>
+      <p class="sec-lede">「デザインだけ作って終わり」ではなく、事業にコミットする。それが POPDOT STUDIO の流儀です。</p>
+    </div>
+    <div class="str-grid">
+      <div class="str">
+        <span class="str-num">01</span>
+        <div class="str-badge">🧩</div>
+        <span class="str-hl"><span class="pip"></span>STRATEGY × DESIGN</span>
+        <h3>戦略から実装まで<br>一気通貫</h3>
+        <p>リサーチ・コンセプト設計・体験設計・実装までを一つのチームで。意思決定の速度を落とさずに、品質を担保します。</p>
+      </div>
+      <div class="str">
+        <span class="str-num">02</span>
+        <div class="str-badge">⚡</div>
+        <span class="str-hl"><span class="pip"></span>STARTUP SPEED</span>
+        <h3>スタートアップに合う<br>スピード感</h3>
+        <p>最短2週間でご提案可能。スピードと品質を両立する独自の制作プロセスで、事業成長のリズムに合わせます。</p>
+      </div>
+      <div class="str">
+        <span class="str-num">03</span>
+        <div class="str-badge">📈</div>
+        <span class="str-hl"><span class="pip"></span>RESULT-DRIVEN</span>
+        <h3>伝わるだけでなく、<br>成果につながる設計</h3>
+        <p>KPI設計・データ計測まで踏み込み、成果にコミットするデザインを提供。納品後も継続的に改善します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="price">
+  <img class="deco d-pri-1" src="assets/blob-orange.png" alt="">
+  <img class="deco d-pri-2" src="assets/circle-overlap.png" alt="">
+  <img class="deco d-pri-3" src="assets/dotgrid-pink.png" alt="">
+  <div class="wrap">
+    <div class="pri-grid">
+      <div class="pri-intro">
+        <h2><span class="en">PRICING</span>料金</h2>
+        <p>ご予算とフェーズに合わせて、最適なプランをご提案します。記載は税抜・目安価格です。</p>
+      </div>
+      <div class="plan">
+        <span class="plan-tier">STARTER</span>
+        <span class="plan-name">LPデザイン</span>
+        <div class="plan-price"><span class="yen">¥</span>300,000<span class="from">〜</span></div>
+        <ul>
+          <li>ワイヤーフレーム設計</li>
+          <li>1ページ（PC / SP）</li>
+          <li>基本のアニメーション</li>
+          <li>STUDIO実装（オプション）</li>
+        </ul>
+      </div>
+      <div class="plan feat">
+        <span class="plan-flag">★ おすすめ</span>
+        <span class="plan-tier">GROWTH</span>
+        <span class="plan-name">ブランド + Web</span>
+        <div class="plan-price"><span class="yen">¥</span>800,000<span class="from">〜</span></div>
+        <ul>
+          <li>ブランド設計（ロゴ / ガイドライン）</li>
+          <li>コーポレートサイト制作</li>
+          <li>LPデザイン（1ページ）</li>
+          <li>STUDIO実装・基本SEO対策</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="plan-tier">CUSTOM</span>
+        <span class="plan-name">UI/UX 包括支援</span>
+        <div class="plan-price">Ask</div>
+        <ul>
+          <li>UI/UXデザイン（アプリ / SaaS）</li>
+          <li>デザインシステム構築</li>
+          <li>継続的なデザイン伴走</li>
+          <li>事業内容に応じて個別見積もり</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <img class="deco d-faq-1" src="assets/line-purple.png" alt="">
+  <img class="deco d-faq-2" src="assets/dotgrid-blue.png" alt="">
+  <div class="wrap">
+    <div class="faq-grid">
+      <h2 class="sec-title"><span class="en">FAQ</span>よくあるご質問</h2>
+      <div class="faq-list">
+        <div class="qa">
+          <span class="qmark">Q</span>
+          <span class="q">相談は無料ですか？</span>
+          <span class="a">はい、初回30分のヒアリングはいつでも無料で承っております。</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="qa">
+          <span class="qmark">Q</span>
+          <span class="q">どの段階から相談できますか？</span>
+          <span class="a">アイデア段階・MVP段階のご相談から、リブランドまで歓迎です。</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="qa">
+          <span class="qmark">Q</span>
+          <span class="q">開発会社との連携も可能ですか？</span>
+          <span class="a">可能です。要件整理・デザイン納品後も連携サポートいたします。</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="qa">
+          <span class="qmark">Q</span>
+          <span class="q">納期はどれくらいですか？</span>
+          <span class="a">内容により異なりますが、最短2週間〜のスケジュールでご対応可能です。</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="qa">
+          <span class="qmark">Q</span>
+          <span class="q">遠方でも対応できますか？</span>
+          <span class="a">全国対応・オンラインミーティングを基本としています。</span>
+          <span class="plus">+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="cta" id="cta">
+  <img class="deco d-cta-1" src="assets/halftone-pink.png" alt="">
+  <img class="deco d-cta-2" src="assets/blob-pink.png" alt="">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="deco d-cta-3" src="assets/sparkle-yellow.png" alt="">
+      <img class="deco d-cta-4" src="assets/star-blue.png" alt="">
+      <div class="cta-photo"></div>
+      <div class="cta-text">
+        <h2>まずは、事業の魅力を<br>一緒に"ことば"にしませんか？</h2>
+        <p>あなたの想いを、ユーザーに伝わるカタチへ。<br>ブランドとデザインの力で、事業を一緒につくりましょう。</p>
+        <div class="cta-meta">
+          <span class="pip">オンライン対応可</span>
+          <span class="pip">全国対応</span>
+          <span class="pip">無料</span>
+        </div>
+      </div>
+      <a href="#" class="cta-btn"><span class="ic">📅</span>30分の無料相談を予約する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="about">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft">
+        <a href="#" class="logo">
+          <span class="logo-mark"></span>
+          <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+        </a>
+        <p class="t">想いを、形に変える。<br>スタートアップのためのブランド × プロダクトデザインスタジオ。</p>
+      </div>
+      <div class="ft">
+        <h5>SERVICE</h5>
+        <ul>
+          <li>ブランド設計</li>
+          <li>UI / UXデザイン</li>
+          <li>LP / Web制作</li>
+          <li>クリエイティブ伴走</li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>COMPANY</h5>
+        <ul>
+          <li>会社概要</li>
+          <li>制作実績</li>
+          <li>採用情報</li>
+          <li>ブログ</li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>CONTACT</h5>
+        <ul>
+          <li>hello@popdot.studio</li>
+          <li>03 - 0000 - 0000</li>
+          <li>東京都渋谷区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 POPDOT STUDIO INC.</span>
+      <span>PRIVACY · TERMS · COOKIE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ トグル
+  document.querySelectorAll('.qa').forEach(qa => {
+    qa.addEventListener('click', () => {
+      const isOpen = qa.classList.contains('open');
+      document.querySelectorAll('.qa').forEach(q => q.classList.remove('open'));
+      if (!isOpen) qa.classList.add('open');
+    });
+  });
+
+  // ハンバーガーメニュー
+  const burger = document.querySelector('.nav-burger');
+  const mobileNav = document.querySelector('.nav-mobile');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileNav.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>

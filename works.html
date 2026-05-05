@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作実績 — POPDOT Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF3D8A;--pink-soft:#FFDCE9;
+    --blue:#4A6CF7;--blue-soft:#DCE3FF;
+    --lav:#B5A8FF;--lav-soft:#F0EEFF;
+    --peach:#FFD3B8;--orange:#FF7A3C;
+    --green:#C5F26C;--yellow:#FFD93D;
+    --ink:#1A1530;--ink-2:#5A5570;
+    --line:#E9E5DA;--bg:#FCFAF7;--bg-2:#F5F1E8;
+    --grad-cta:linear-gradient(95deg,#FF3D8A 0%,#FF7A3C 55%,#FFB347 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Plus Jakarta Sans",system-ui,sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%;user-select:none}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+  .deco{position:absolute;pointer-events:none;z-index:1}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(252,250,247,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.04)}
+  .nav-inner{display:flex;align-items:center;gap:28px;height:76px;max-width:1240px;margin:0 auto;padding:0 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;margin-right:auto}
+  .logo-mark{width:34px;height:34px;border-radius:12px;background:var(--grad-cta);position:relative;box-shadow:0 6px 18px -6px rgba(255,61,138,.6);flex-shrink:0}
+  .logo-mark::after{content:"";position:absolute;inset:8px 6px 6px 8px;border-radius:50%;background:#fff;opacity:.92;clip-path:polygon(60% 0,100% 40%,80% 100%,20% 90%,0 50%,30% 10%)}
+  .logo-name{font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+  .logo-tag{font-size:10px;color:var(--ink-2);letter-spacing:.18em;font-weight:700}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500}
+  .nav-links a{padding:6px 2px;transition:color .15s}
+  .nav-links a:hover,.nav-links a.active{color:var(--pink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--grad-cta);color:#fff;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 8px 22px -8px rgba(255,61,138,.6);transition:transform .18s,box-shadow .18s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(255,61,138,.7)}
+  .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:#fff}
+  .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;cursor:pointer;padding:8px;border-radius:8px;transition:background .15s}
+  .nav-burger:hover{background:var(--bg-2)}
+  .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-mobile{display:none;position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--bg);padding:28px 24px;flex-direction:column;gap:4px;z-index:49;overflow-y:auto}
+  .nav-mobile.open{display:flex}
+  .nav-mobile a{font-size:18px;font-weight:600;padding:14px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav-mobile a:last-child{border-bottom:none;margin-top:16px;background:var(--grad-cta);color:#fff;border-radius:999px;text-align:center;padding:18px;font-size:16px}
+
+  /* ===== PAGE HERO ===== */
+  .page-hero{padding:80px 0 72px;position:relative;overflow:hidden}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink-2);margin-bottom:32px}
+  .breadcrumb a{color:var(--ink-2);transition:color .15s}
+  .breadcrumb a:hover{color:var(--pink)}
+  .breadcrumb .sep{opacity:.4}
+  .page-hero-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:13px;letter-spacing:.28em;color:var(--blue);margin-bottom:16px}
+  .page-hero h1{font-size:64px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .page-hero h1 em{font-style:normal;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero-sub{display:flex;align-items:center;gap:40px;margin-top:32px;flex-wrap:wrap}
+  .page-hero-lede{font-size:15px;line-height:2;color:var(--ink-2);max-width:520px}
+  .page-hero-stats{display:flex;gap:32px;flex-shrink:0}
+  .h-stat{text-align:center}
+  .h-stat-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:36px;letter-spacing:-.02em;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .h-stat-lbl{font-size:11px;color:var(--ink-2);font-weight:700;letter-spacing:.12em;margin-top:4px}
+
+  /* ===== FILTER ===== */
+  .filter-bar{padding:32px 0;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:40;backdrop-filter:blur(8px);background:rgba(252,250,247,.92)}
+  .filter-inner{display:flex;gap:10px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filter-inner::-webkit-scrollbar{display:none}
+  .filter-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);white-space:nowrap;transition:all .18s ease;cursor:pointer}
+  .filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .filter-btn .count{font-size:10px;opacity:.6;font-weight:700}
+
+  /* ===== WORK GRID ===== */
+  .works-section{padding:80px 0 120px;position:relative}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .work-card{background:#fff;border-radius:28px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;cursor:pointer}
+  .work-card:hover{transform:translateY(-6px);box-shadow:0 28px 56px -24px rgba(26,21,48,.2)}
+  .work-card.hidden{display:none}
+  .work-thumb{height:220px;position:relative;overflow:hidden;flex-shrink:0}
+  .work-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .work-card:hover .work-thumb img{transform:scale(1.04)}
+  .work-thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+  .work-thumb-tags{position:absolute;top:16px;left:16px;display:flex;gap:6px;flex-wrap:wrap}
+  .work-cat{padding:5px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff}
+  .work-cat.fintech{background:#1A1530}
+  .work-cat.saas{background:var(--blue)}
+  .work-cat.d2c{background:var(--pink)}
+  .work-cat.brand{background:var(--orange)}
+  .work-cat.ec{background:#5A8800}
+  .work-cat.hr{background:var(--lav);color:var(--ink)}
+  .work-thumb-kpi{position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25)}
+  .work-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .work-body h3{font-size:18px;font-weight:800;line-height:1.45;letter-spacing:-.005em}
+  .work-body p{font-size:13px;color:var(--ink-2);line-height:1.8;flex:1}
+  .work-body-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .work-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .work-tag-sm{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+  .work-arrow{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;flex-shrink:0;transition:background .18s,border-color .18s}
+  .work-card:hover .work-arrow{background:var(--ink);border-color:var(--ink);color:#fff}
+
+
+  /* ===== CASE STUDY ===== */
+  .case-section{padding:100px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .case-section-head{margin-bottom:64px;text-align:center}
+  .case-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;letter-spacing:.28em;color:var(--pink);margin-bottom:12px}
+  .case-section-head h2{font-size:42px;font-weight:800;letter-spacing:-.01em}
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+  .case:last-child{border-bottom:1px solid var(--line)}
+  .case:nth-child(even) .case-visual{order:-1}
+  .case-label{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .case-label-tag{padding:5px 14px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff}
+  .case-label-tag.fintech{background:#1A1530}
+  .case-label-tag.saas{background:var(--blue)}
+  .case-label-tag.d2c{background:var(--pink)}
+  .case-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.18em;color:var(--ink-2)}
+  .case h3{font-size:32px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .case-desc{margin-top:16px;font-size:14px;line-height:2;color:var(--ink-2)}
+  .case-challenge{margin-top:28px;padding:20px 24px;background:#fff;border-radius:16px;border-left:3px solid var(--pink)}
+  .case-challenge h4{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--pink);margin-bottom:8px}
+  .case-challenge p{font-size:13px;color:var(--ink-2);line-height:1.8}
+  .case-results{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap}
+  .case-result{background:#fff;border-radius:16px;padding:16px 20px;border:1px solid var(--line);flex:1;min-width:100px}
+  .case-result-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1}
+  .case-result-lbl{font-size:10px;color:var(--ink-2);font-weight:700;letter-spacing:.1em;margin-top:4px}
+  .case-visual{position:relative;height:360px;border-radius:28px;overflow:hidden}
+  .case-visual img{width:100%;height:100%;object-fit:cover}
+  .case-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,21,48,.7) 100%)}
+  .case-visual-label{position:absolute;bottom:24px;left:24px;right:24px;color:#fff}
+  .case-visual-label h4{font-family:"Plus Jakarta Sans";font-weight:800;font-size:13px;letter-spacing:.1em;opacity:.7;margin-bottom:4px}
+  .case-visual-label p{font-size:16px;font-weight:800;line-height:1.4}
+
+  /* ===== CTA ===== */
+  .cta-sec{padding:100px 0 120px;background:var(--bg);position:relative;overflow:hidden}
+  .cta-card{background:var(--grad-cta);border-radius:36px;padding:56px 64px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,61,138,.4)}
+  .cta-text h2{font-size:36px;font-weight:800;line-height:1.3;letter-spacing:-.005em}
+  .cta-text p{margin-top:12px;font-size:14px;opacity:.92;line-height:1.7}
+  .cta-chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .cta-chip{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.2);font-size:11px;font-weight:800;letter-spacing:.06em}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+  .btn-w{display:inline-flex;align-items:center;gap:12px;padding:20px 28px;background:#fff;color:var(--pink);border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 12px 28px -10px rgba(0,0,0,.2);transition:transform .18s,box-shadow .18s;white-space:nowrap}
+  .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(0,0,0,.28)}
+  .btn-w .ic{width:28px;height:28px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;font-size:14px}
+  .btn-b{display:inline-flex;align-items:center;gap:12px;padding:20px 28px;background:var(--blue);color:#fff;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 12px 28px -10px rgba(0,0,0,.25);transition:transform .18s;white-space:nowrap}
+  .btn-b:hover{transform:translateY(-2px)}
+  .btn-b .ic{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
+
+  /* ===== FOOTER ===== */
+  footer{background:#1A1530;color:#fff;padding:64px 0 40px}
+  .ft-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:48px}
+  .ft h5{font-size:11px;letter-spacing:.2em;font-weight:800;color:rgba(255,255,255,.5);margin-bottom:18px}
+  .ft ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px;color:rgba(255,255,255,.8)}
+  .ft ul a{color:rgba(255,255,255,.8);transition:color .15s}
+  .ft ul a:hover{color:#fff}
+  .ft p.t{font-size:13px;line-height:2;color:rgba(255,255,255,.65);margin-top:18px;max-width:300px}
+  .ft .logo-name{color:#fff}
+  .ft-bot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.45)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .page-hero h1{font-size:52px}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .case{grid-template-columns:1fr;gap:40px}
+    .case:nth-child(even) .case-visual{order:0}
+    .case-visual{height:260px}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+  }
+  @media(max-width:768px){
+    .wrap{padding:0 20px}
+    .nav-inner{padding:0 20px}
+    .nav-links,.nav-cta{display:none}
+    .nav-burger{display:flex}
+    .page-hero{padding:48px 0 56px}
+    .page-hero h1{font-size:40px}
+    .page-hero-sub{flex-direction:column;gap:24px;align-items:flex-start}
+    .page-hero-stats{gap:20px}
+    .h-stat-num{font-size:28px}
+    .filter-bar{top:76px}
+    .works-section{padding:60px 0 80px}
+    .work-grid{grid-template-columns:1fr}
+    .case-section{padding:72px 0}
+    .case-section-head h2{font-size:34px}
+    .case{padding:48px 0;gap:32px}
+    .case h3{font-size:26px}
+    .case-results{gap:10px}
+    .cta-card{grid-template-columns:1fr;gap:28px;padding:40px 28px}
+    .cta-actions{flex-direction:column;width:100%}
+    .btn-w,.btn-b{justify-content:center;width:100%}
+    .ft-grid{grid-template-columns:1fr;gap:32px}
+    .ft-bot{flex-direction:column;gap:8px;text-align:center}
+  }
+  @media(max-width:480px){
+    .page-hero h1{font-size:34px}
+    .page-hero-stats{flex-wrap:wrap;gap:16px}
+    .case-result{min-width:calc(50% - 8px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"></span>
+      <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="services.html">サービス</a>
+      <a href="works.html" class="active">制作実績</a>
+      <a href="strength.html">私たちの強み</a>
+      <a href="about.html">会社概要</a>
+    </div>
+    <a href="index.html#cta" class="nav-cta"><span class="dot"></span>無料相談はこちら</a>
+    <button class="nav-burger" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <a href="services.html">サービス</a>
+    <a href="works.html">制作実績</a>
+    <a href="index.html#strength">私たちの強み</a>
+    <a href="about.html">会社概要</a>
+    <a href="index.html#cta">無料相談はこちら</a>
+  </div>
+</nav>
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <img class="deco" style="top:-40px;right:-50px;width:300px;opacity:.55" src="assets/blob-blue.png" alt="">
+  <img class="deco" style="bottom:-20px;left:-60px;width:220px;opacity:.45" src="assets/blob-lavender.png" alt="">
+  <img class="deco" style="top:50px;left:42%;width:52px;opacity:.8" src="assets/sparkle-yellow.png" alt="">
+  <img class="deco" style="top:24px;right:24%;width:38px" src="assets/star-pink.png" alt="">
+
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">TOP</a>
+      <span class="sep">/</span>
+      <span>WORKS</span>
+    </div>
+    <p class="page-hero-en">WORKS</p>
+    <h1>事業の成長を<br><em>デザインしてきた実績</em></h1>
+    <div class="page-hero-sub">
+      <p class="page-hero-lede">
+        スタートアップから上場企業まで、ブランド・プロダクト・Webの
+        立ち上げ・成長フェーズに伴走してきました。
+        一部のプロジェクトをご紹介します。
+      </p>
+      <div class="page-hero-stats">
+        <div class="h-stat">
+          <div class="h-stat-num">142</div>
+          <div class="h-stat-lbl">PROJECTS</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num">4.9</div>
+          <div class="h-stat-lbl">SATISFACTION</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num">98%</div>
+          <div class="h-stat-lbl">REPEAT RATE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FILTER BAR ===== -->
+<div class="filter-bar">
+  <div class="wrap">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-filter="all">ALL <span class="count">6</span></button>
+      <button class="filter-btn" data-filter="fintech">FINTECH <span class="count">1</span></button>
+      <button class="filter-btn" data-filter="saas">SAAS <span class="count">2</span></button>
+      <button class="filter-btn" data-filter="d2c">D2C <span class="count">1</span></button>
+      <button class="filter-btn" data-filter="brand">BRANDING <span class="count">1</span></button>
+      <button class="filter-btn" data-filter="ec">EC <span class="count">1</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WORK GRID ===== -->
+<section class="works-section">
+  <img class="deco" style="top:60px;right:-50px;width:240px;opacity:.45" src="assets/blob-pink.png" alt="">
+  <img class="deco" style="bottom:80px;left:-50px;width:200px;opacity:.4" src="assets/dotgrid-purple.png" alt="">
+
+  <div class="wrap">
+    <div class="work-grid" id="workGrid">
+
+      <!-- 01 Fintech — featured -->
+      <div class="work-card" data-cat="fintech">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80" alt="Fintechアプリ">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat fintech">FINTECH</span>
+            <span class="work-cat" style="background:rgba(255,255,255,.18);backdrop-filter:blur(6px)">REBRANDING</span>
+          </div>
+          <div class="work-thumb-kpi">↑ CVR +28%</div>
+        </div>
+        <div class="work-body">
+          <h3>Fintechアプリのリブランディングと<br>情報設計の全面刷新</h3>
+          <p>資産管理アプリの「難しそう」という印象を払拭するため、ブランドトーン・UI・オンボーディングフローを全面リデザイン。ユーザーの離脱率を大幅に改善しました。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">Branding</span>
+              <span class="work-tag-sm">UI/UX</span>
+              <span class="work-tag-sm">iOS / Android</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 SaaS Dashboard -->
+      <div class="work-card" data-cat="saas">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="SaaSダッシュボード">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat saas">SAAS</span>
+          </div>
+          <div class="work-thumb-kpi">↑ 滞在時間 1.6×</div>
+        </div>
+        <div class="work-body">
+          <h3>SaaSダッシュボードの<br>UX全面改善</h3>
+          <p>情報設計とUIを再設計し、業務効率と満足度を同時に向上。チャーンレートの低減にも貢献しました。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">UI/UX</span>
+              <span class="work-tag-sm">Design System</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 D2C Beauty -->
+      <div class="work-card" data-cat="d2c">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80" alt="D2Cコスメ">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat d2c">D2C / BEAUTY</span>
+          </div>
+          <div class="work-thumb-kpi">↑ 指名検索 ×3.2</div>
+        </div>
+        <div class="work-body">
+          <h3>D2Cコスメブランドの<br>ゼロからの立ち上げ</h3>
+          <p>ブランド設計からLP・パッケージデザインまで一貫して担当。ローンチ後3ヶ月で指名検索数が3倍以上に成長。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">Branding</span>
+              <span class="work-tag-sm">LP</span>
+              <span class="work-tag-sm">Package</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 HRテック Branding -->
+      <div class="work-card" data-cat="brand">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="HRテック">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat brand">BRANDING</span>
+            <span class="work-cat" style="background:rgba(255,255,255,.18);backdrop-filter:blur(6px)">HR TECH</span>
+          </div>
+          <div class="work-thumb-kpi">↑ 採用応募 +42%</div>
+        </div>
+        <div class="work-body">
+          <h3>HRテックスタートアップの<br>ブランド設計</h3>
+          <p>「堅い」人事領域に温かみのあるブランドを導入。採用ページのリデザインと連動し、応募数が急増しました。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">VI / Logo</span>
+              <span class="work-tag-sm">Web</span>
+              <span class="work-tag-sm">Copywriting</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 ECサイト UX -->
+      <div class="work-card" data-cat="ec">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=80" alt="ECサイト">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat ec">EC</span>
+          </div>
+          <div class="work-thumb-kpi">↑ 購入率 +19%</div>
+        </div>
+        <div class="work-body">
+          <h3>アパレルECサイトの<br>UXリデザイン</h3>
+          <p>カートへの離脱ポイントを特定し、商品詳細・チェックアウトフローを改善。購入率と客単価を同時に引き上げました。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">UI/UX</span>
+              <span class="work-tag-sm">CRO</span>
+              <span class="work-tag-sm">A/Bテスト</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 SaaS LP -->
+      <div class="work-card" data-cat="saas">
+        <div class="work-thumb">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="SaaS LP">
+          <div class="work-thumb-overlay"></div>
+          <div class="work-thumb-tags">
+            <span class="work-cat saas">SAAS</span>
+            <span class="work-cat" style="background:rgba(255,255,255,.18);backdrop-filter:blur(6px)">LP</span>
+          </div>
+          <div class="work-thumb-kpi">↑ リード獲得 +63%</div>
+        </div>
+        <div class="work-body">
+          <h3>BtoB SaaSの<br>LP制作・改善</h3>
+          <p>ターゲット別の訴求とCTA設計を最適化。A/Bテストを繰り返しながらリード獲得数を大幅に改善しました。</p>
+          <div class="work-body-foot">
+            <div class="work-tags">
+              <span class="work-tag-sm">LP</span>
+              <span class="work-tag-sm">Copywriting</span>
+              <span class="work-tag-sm">A/Bテスト</span>
+            </div>
+            <span class="work-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASE STUDIES ===== -->
+<section class="case-section" id="cases">
+  <img class="deco" style="top:-30px;right:-40px;width:240px;opacity:.4" src="assets/blob-orange.png" alt="">
+  <img class="deco" style="bottom:-20px;left:-50px;width:200px;opacity:.4" src="assets/halftone-blue.png" alt="">
+  <div class="wrap">
+    <div class="case-section-head">
+      <p class="case-en">CASE STUDY</p>
+      <h2>選定ケーススタディ</h2>
+    </div>
+
+    <!-- CASE 01 -->
+    <div class="case">
+      <div class="case-content">
+        <div class="case-label">
+          <span class="case-label-tag fintech">FINTECH</span>
+          <span class="case-num">CASE / 01</span>
+        </div>
+        <h3>Fintechアプリの<br>リブランディング</h3>
+        <p class="case-desc">
+          「難しそう」「怖い」というイメージが強く、若年層への訴求に課題を抱えていた資産管理アプリ。
+          ユーザーインタビューとデータ分析をもとに、ブランドトーン・ UI・オンボーディングを全面刷新しました。
+        </p>
+        <div class="case-challenge">
+          <h4>CHALLENGE</h4>
+          <p>金融系アプリへの心理的ハードルを下げつつ、信頼感を損なわないデザインの両立が最大の課題でした。</p>
+        </div>
+        <div class="case-results">
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--pink)">+28%</div>
+            <div class="case-result-lbl">CVR改善</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--blue)">−41%</div>
+            <div class="case-result-lbl">離脱率</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--orange)">4.7★</div>
+            <div class="case-result-lbl">App Store評価</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-visual">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80" alt="Fintechアプリ">
+        <div class="case-visual-overlay"></div>
+        <div class="case-visual-label">
+          <h4>TOTAL BALANCE</h4>
+          <p>¥ 2,481,920</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 02 -->
+    <div class="case">
+      <div class="case-content">
+        <div class="case-label">
+          <span class="case-label-tag saas">SAAS</span>
+          <span class="case-num">CASE / 02</span>
+        </div>
+        <h3>SaaSダッシュボードの<br>UX全面改善</h3>
+        <p class="case-desc">
+          機能追加を重ねるうちに情報が肥大化し、ユーザーが必要なデータにたどり着けないという課題が発生。
+          情報設計を根本から見直し、主要ユースケースに絞ったUIを再構築しました。
+        </p>
+        <div class="case-challenge" style="border-left-color:var(--blue)">
+          <h4 style="color:var(--blue)">CHALLENGE</h4>
+          <p>既存ユーザーの業務フローを壊さずに、UIを大幅に簡素化するトレードオフの設計が最難関でした。</p>
+        </div>
+        <div class="case-results">
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--blue)">1.6×</div>
+            <div class="case-result-lbl">平均滞在時間</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--pink)">−23%</div>
+            <div class="case-result-lbl">サポート問合せ</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--orange)">+18%</div>
+            <div class="case-result-lbl">NPS スコア</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="SaaSダッシュボード">
+        <div class="case-visual-overlay"></div>
+        <div class="case-visual-label">
+          <h4>DASHBOARD</h4>
+          <p>v2.0 リリース後</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 03 -->
+    <div class="case">
+      <div class="case-content">
+        <div class="case-label">
+          <span class="case-label-tag d2c">D2C / BEAUTY</span>
+          <span class="case-num">CASE / 03</span>
+        </div>
+        <h3>D2Cコスメブランドの<br>ゼロからの立ち上げ</h3>
+        <p class="case-desc">
+          「素材の良さは自信があるが、伝わっていない」という創業者の課題から始まったプロジェクト。
+          ブランドコンセプトの言語化から、ロゴ・LP・パッケージデザインまでを担当しました。
+        </p>
+        <div class="case-challenge" style="border-left-color:var(--pink)">
+          <h4 style="color:var(--pink)">CHALLENGE</h4>
+          <p>競合が多い美容市場で、ブランドの「らしさ」を尖らせながら幅広い年代にリーチする訴求設計が課題でした。</p>
+        </div>
+        <div class="case-results">
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--pink)">×3.2</div>
+            <div class="case-result-lbl">指名検索数</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--orange)">+84%</div>
+            <div class="case-result-lbl">LP CVR</div>
+          </div>
+          <div class="case-result">
+            <div class="case-result-num" style="color:var(--blue)">2.4×</div>
+            <div class="case-result-lbl">SNSフォロワー</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-visual">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80" alt="D2Cコスメ">
+        <div class="case-visual-overlay"></div>
+        <div class="case-visual-label">
+          <h4>SS / 2026 COLLECTION</h4>
+          <p>ローンチ3ヶ月後の実績</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-sec">
+  <img class="deco" style="top:-50px;right:-50px;width:260px;opacity:.35;mix-blend-mode:multiply" src="assets/halftone-pink.png" alt="">
+  <img class="deco" style="bottom:-60px;left:-50px;width:260px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-pink.png" alt="">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="deco" style="top:20px;right:280px;width:48px;opacity:.35;mix-blend-mode:overlay" src="assets/sparkle-yellow.png" alt="">
+      <div class="cta-text">
+        <h2>あなたの事業も、<br>次の実績にしましょう。</h2>
+        <p>まずは30分の無料相談から。どんな段階でも歓迎です。</p>
+        <div class="cta-chips">
+          <span class="cta-chip">✓ 初回無料</span>
+          <span class="cta-chip">✓ オンライン対応</span>
+          <span class="cta-chip">✓ 全国対応</span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#cta" class="btn-w"><span class="ic">📅</span>無料相談を予約する</a>
+        <a href="services.html" class="btn-b"><span class="ic">✦</span>サービス一覧を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft">
+        <a href="index.html" class="logo">
+          <span class="logo-mark"></span>
+          <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+        </a>
+        <p class="t">想いを、形に変える。<br>スタートアップのためのブランド × プロダクトデザインスタジオ。</p>
+      </div>
+      <div class="ft">
+        <h5>SERVICE</h5>
+        <ul>
+          <li><a href="services.html#brand">ブランド設計</a></li>
+          <li><a href="services.html#uiux">UI / UXデザイン</a></li>
+          <li><a href="services.html#lp">LP / Web制作</a></li>
+          <li><a href="services.html#retainer">クリエイティブ伴走</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>COMPANY</h5>
+        <ul>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="works.html">制作実績</a></li>
+          <li><a href="#">採用情報</a></li>
+          <li><a href="#">ブログ</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>CONTACT</h5>
+        <ul>
+          <li>hello@popdot.studio</li>
+          <li>03 - 0000 - 0000</li>
+          <li>東京都渋谷区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 POPDOT STUDIO INC.</span>
+      <span>PRIVACY · TERMS · COOKIE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ハンバーガー
+  const burger = document.querySelector('.nav-burger');
+  const mobileNav = document.querySelector('.nav-mobile');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileNav.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // フィルター
+  const cards = document.querySelectorAll('.work-card');
+  const btns  = document.querySelectorAll('.filter-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const match = f === 'all' || card.dataset.cat === f;
+        card.classList.toggle('hidden', !match);
+        // featured スパンをフィルター後にリセット
+        if (match && card.classList.contains('featured') && f === 'all') {
+          card.style.gridColumn = '';
+        } else if (match && card.classList.contains('featured')) {
+          card.style.gridColumn = '';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

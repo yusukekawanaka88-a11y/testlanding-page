@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私たちの強み — POPDOT Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF3D8A;--pink-soft:#FFDCE9;
+    --blue:#4A6CF7;--blue-soft:#DCE3FF;
+    --lav:#B5A8FF;--lav-soft:#F0EEFF;
+    --peach:#FFD3B8;--orange:#FF7A3C;
+    --green:#C5F26C;--yellow:#FFD93D;
+    --ink:#1A1530;--ink-2:#5A5570;
+    --line:#E9E5DA;--bg:#FCFAF7;--bg-2:#F5F1E8;
+    --grad-cta:linear-gradient(95deg,#FF3D8A 0%,#FF7A3C 55%,#FFB347 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Plus Jakarta Sans",system-ui,sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%;user-select:none}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+  .deco{position:absolute;pointer-events:none;z-index:1}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(252,250,247,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.04)}
+  .nav-inner{display:flex;align-items:center;gap:28px;height:76px;max-width:1240px;margin:0 auto;padding:0 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;margin-right:auto}
+  .logo-mark{width:34px;height:34px;border-radius:12px;background:var(--grad-cta);position:relative;box-shadow:0 6px 18px -6px rgba(255,61,138,.6);flex-shrink:0}
+  .logo-mark::after{content:"";position:absolute;inset:8px 6px 6px 8px;border-radius:50%;background:#fff;opacity:.92;clip-path:polygon(60% 0,100% 40%,80% 100%,20% 90%,0 50%,30% 10%)}
+  .logo-name{font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+  .logo-tag{font-size:10px;color:var(--ink-2);letter-spacing:.18em;font-weight:700}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500}
+  .nav-links a{padding:6px 2px;transition:color .15s}
+  .nav-links a:hover,.nav-links a.active{color:var(--pink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--grad-cta);color:#fff;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 8px 22px -8px rgba(255,61,138,.6);transition:transform .18s,box-shadow .18s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(255,61,138,.7)}
+  .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:#fff}
+  .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;cursor:pointer;padding:8px;border-radius:8px;transition:background .15s}
+  .nav-burger:hover{background:var(--bg-2)}
+  .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-mobile{display:none;position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--bg);padding:28px 24px;flex-direction:column;gap:4px;z-index:49;overflow-y:auto}
+  .nav-mobile.open{display:flex}
+  .nav-mobile a{font-size:18px;font-weight:600;padding:14px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav-mobile a:last-child{border-bottom:none;margin-top:16px;background:var(--grad-cta);color:#fff;border-radius:999px;text-align:center;padding:18px;font-size:16px}
+
+  /* ===== PAGE HERO ===== */
+  .page-hero{padding:80px 0 88px;position:relative;overflow:hidden}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink-2);margin-bottom:32px}
+  .breadcrumb a{color:var(--ink-2);transition:color .15s}
+  .breadcrumb a:hover{color:var(--pink)}
+  .breadcrumb .sep{opacity:.4}
+  .page-hero-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:13px;letter-spacing:.28em;color:var(--green);margin-bottom:16px;text-shadow:0 0 0 transparent}
+  .page-hero h1{font-size:64px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .page-hero h1 em{font-style:normal;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero-sub{display:flex;align-items:flex-start;gap:64px;margin-top:36px;flex-wrap:wrap}
+  .page-hero-lede{font-size:15px;line-height:2.1;color:var(--ink-2);max-width:480px}
+  .page-hero-pillars{display:flex;flex-direction:column;gap:14px;flex-shrink:0}
+  .pillar-chip{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+  .pillar-chip .p-icon{font-size:18px}
+  .pillar-chip .p-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:10px;letter-spacing:.18em;color:var(--ink-2);opacity:.7;margin-left:auto;padding-left:12px}
+
+  /* ===== OVERVIEW CARDS ===== */
+  .overview-sec{padding:80px 0 100px;background:var(--bg-2);position:relative;overflow:hidden}
+  .str-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2;margin-top:56px}
+  .str{background:#fff;border-radius:28px;padding:36px 30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+  .str-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:84px;letter-spacing:-.04em;line-height:1;color:var(--bg-2);position:absolute;right:24px;top:18px;z-index:0}
+  .str-badge{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;position:relative;z-index:1}
+  .str:nth-child(1) .str-badge{background:var(--pink-soft)}
+  .str:nth-child(2) .str-badge{background:var(--blue-soft)}
+  .str:nth-child(3) .str-badge{background:#E8FFC8}
+  .str h3{font-size:22px;font-weight:800;line-height:1.4;position:relative;z-index:1}
+  .str p{font-size:13px;line-height:1.95;color:var(--ink-2);position:relative;z-index:1}
+  .str-hl{font-size:11px;font-weight:700;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--bg-2);border-radius:999px;align-self:flex-start;position:relative;z-index:1}
+  .str-hl .pip{width:6px;height:6px;border-radius:50%;background:var(--pink)}
+  .str:nth-child(2) .str-hl .pip{background:var(--blue)}
+  .str:nth-child(3) .str-hl .pip{background:#5A8800}
+  .str-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--pink);position:relative;z-index:1;margin-top:auto;align-self:flex-start}
+  .str:nth-child(2) .str-link{color:var(--blue)}
+  .str:nth-child(3) .str-link{color:#5A8800}
+
+  /* section label shared */
+  .sec-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;letter-spacing:.3em;color:var(--pink);margin-bottom:14px}
+  .sec-title{font-size:40px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .sec-lede{font-size:14px;line-height:2;color:var(--ink-2);max-width:520px;margin-top:16px}
+
+  /* ===== DEEP DIVE SECTIONS ===== */
+  .detail-sec{padding:100px 0;position:relative;overflow:hidden}
+  .detail-sec:nth-child(even){background:var(--bg-2)}
+  .detail-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+  .detail-sec:nth-child(even) .detail-inner{direction:rtl}
+  .detail-sec:nth-child(even) .detail-text{direction:ltr}
+  .detail-label{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .detail-label-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--ink-2)}
+  .detail-label-tag{padding:5px 14px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff}
+  .detail-label-tag.s1{background:var(--pink)}
+  .detail-label-tag.s2{background:var(--blue)}
+  .detail-label-tag.s3{background:#5A8800}
+  .detail-text h2{font-size:34px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .detail-text h2 em{font-style:normal;color:var(--pink)}
+  .detail-sec:nth-child(even) .detail-text h2 em{color:var(--blue)}
+  .detail-desc{font-size:14px;line-height:2.1;color:var(--ink-2);margin-top:20px}
+  .proof-list{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+  .proof-item{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+  .proof-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .s1 .proof-icon{background:var(--pink-soft)}
+  .s2 .proof-icon{background:var(--blue-soft)}
+  .s3 .proof-icon{background:#E8FFC8}
+  .proof-body h4{font-size:13px;font-weight:800}
+  .proof-body p{font-size:12px;color:var(--ink-2);line-height:1.7;margin-top:3px}
+
+  /* detail visual panel */
+  .detail-visual{position:relative;height:440px;border-radius:28px;overflow:hidden}
+  .detail-visual img{width:100%;height:100%;object-fit:cover}
+  .detail-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(26,21,48,.65) 100%)}
+  .detail-badge{position:absolute;top:24px;left:24px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.12em}
+  .detail-metric-row{position:absolute;bottom:24px;left:24px;right:24px;display:flex;gap:12px}
+  .detail-metric{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 18px;color:#fff;flex:1}
+  .detail-metric-num{font-family:"Plus Jakarta Sans";font-weight:800;font-size:24px;letter-spacing:-.02em}
+  .detail-metric-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;opacity:.8;margin-top:3px}
+
+  /* ===== NUMBERS SECTION ===== */
+  .numbers-sec{padding:100px 0;background:#1A1530;color:#fff;position:relative;overflow:hidden}
+  .numbers-sec .sec-en{color:var(--green)}
+  .numbers-sec .sec-title{color:#fff}
+  .numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:28px;overflow:hidden;margin-top:64px;position:relative;z-index:2}
+  .num-item{padding:44px 36px;background:#1A1530;display:flex;flex-direction:column;gap:14px}
+  .num-item:hover{background:#231D40}
+  .num-big{font-family:"Plus Jakarta Sans";font-weight:800;font-size:56px;letter-spacing:-.03em;line-height:1;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .num-label{font-size:13px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.5}
+  .num-sub{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+
+  /* ===== APPROACH ===== */
+  .approach-sec{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
+  .approach-grid{display:grid;grid-template-columns:340px 1fr;gap:80px;align-items:start;margin-top:64px;position:relative;z-index:2}
+  .approach-intro p{font-size:14px;line-height:2.1;color:var(--ink-2);margin-top:20px}
+  .approach-steps{display:flex;flex-direction:column;gap:0}
+  .approach-step{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .approach-step:first-child{padding-top:0}
+  .approach-step:last-child{border-bottom:none}
+  .step-num-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .step-circle{width:44px;height:44px;border-radius:50%;background:var(--grad-cta);display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+  .step-line{width:2px;flex:1;background:var(--line);border-radius:2px;min-height:24px}
+  .approach-step:last-child .step-line{display:none}
+  .step-content h3{font-size:18px;font-weight:800;margin-bottom:8px;padding-top:8px}
+  .step-content p{font-size:13px;line-height:1.9;color:var(--ink-2)}
+  .step-content .step-week{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--pink);background:var(--pink-soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+
+  /* ===== VOICE SECTION ===== */
+  .voice-sec{padding:100px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;position:relative;z-index:2}
+  .voice-card{background:#fff;border-radius:24px;padding:32px 28px;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+  .voice-stars{display:flex;gap:3px;color:var(--yellow);font-size:14px}
+  .voice-text{font-size:14px;line-height:1.9;color:var(--ink);flex:1;font-weight:500}
+  .voice-footer{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+  .voice-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+  .voice-name{font-size:13px;font-weight:800}
+  .voice-role{font-size:11px;color:var(--ink-2);font-weight:600;margin-top:2px;letter-spacing:.04em}
+  .voice-tag{margin-left:auto;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff}
+  .voice-tag.fintech{background:#1A1530}
+  .voice-tag.saas{background:var(--blue)}
+  .voice-tag.d2c{background:var(--pink)}
+
+  /* ===== CTA ===== */
+  .cta-sec{padding:100px 0 120px;background:var(--bg);position:relative;overflow:hidden}
+  .cta-card{background:var(--grad-cta);border-radius:36px;padding:64px 72px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,61,138,.4)}
+  .cta-text h2{font-size:36px;font-weight:800;line-height:1.35;letter-spacing:-.005em}
+  .cta-text p{margin-top:14px;font-size:15px;opacity:.92;line-height:1.8}
+  .cta-chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .cta-chip{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+  .btn-w{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:#fff;color:var(--ink);border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
+  .btn-w:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(0,0,0,.32)}
+  .btn-b{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;transition:background .18s}
+  .btn-b:hover{background:rgba(255,255,255,.28)}
+  .btn-w .ic,.btn-b .ic{font-size:16px}
+
+  /* ===== FOOTER ===== */
+  footer{background:#1A1530;color:#fff;padding:72px 0 0}
+  .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  .ft h5{font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.4);margin-bottom:20px}
+  .ft ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ft li{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5}
+  .ft a{color:rgba(255,255,255,.65);transition:color .15s}
+  .ft a:hover{color:#fff}
+  .ft .t{font-size:13px;color:rgba(255,255,255,.5);line-height:1.9;margin-top:18px;max-width:220px}
+  .ft-bot{margin-top:48px;padding:24px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.35)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .page-hero h1{font-size:52px}
+    .str-grid{grid-template-columns:repeat(2,1fr)}
+    .detail-inner{grid-template-columns:1fr;gap:48px;direction:ltr}
+    .detail-sec:nth-child(even) .detail-inner{direction:ltr}
+    .detail-visual{height:300px}
+    .numbers-grid{grid-template-columns:repeat(2,1fr)}
+    .approach-grid{grid-template-columns:1fr;gap:48px}
+    .voice-grid{grid-template-columns:1fr 1fr}
+    .cta-card{grid-template-columns:1fr;gap:36px;padding:48px 40px}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+  }
+  @media(max-width:768px){
+    .wrap{padding:0 20px}
+    .nav-inner{padding:0 20px}
+    .nav-links,.nav-cta{display:none}
+    .nav-burger{display:flex}
+    .page-hero{padding:48px 0 56px}
+    .page-hero h1{font-size:40px}
+    .page-hero-sub{gap:32px}
+    .pillar-chip{font-size:12px}
+    .overview-sec{padding:60px 0 72px}
+    .str-grid{grid-template-columns:1fr}
+    .detail-sec{padding:72px 0}
+    .detail-visual{height:240px}
+    .detail-visual-overlay{display:none}
+    .detail-metric-row{position:static;flex-direction:row;margin-top:16px}
+    .detail-metric{background:var(--bg-2);border:1px solid var(--line);color:var(--ink)}
+    .detail-metric-lbl{color:var(--ink-2)}
+    .numbers-sec{padding:72px 0}
+    .numbers-grid{grid-template-columns:repeat(2,1fr)}
+    .num-big{font-size:40px}
+    .num-item{padding:28px 24px}
+    .approach-sec{padding:72px 0}
+    .voice-grid{grid-template-columns:1fr}
+    .voice-sec{padding:72px 0}
+    .cta-sec{padding:72px 0 80px}
+    .cta-card{padding:36px 28px}
+    .cta-text h2{font-size:28px}
+    .ft-grid{grid-template-columns:1fr}
+    .sec-title{font-size:32px}
+  }
+  @media(max-width:480px){
+    .page-hero h1{font-size:34px}
+    .numbers-grid{grid-template-columns:1fr}
+    .cta-actions{width:100%}
+    .btn-w,.btn-b{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"></span>
+      <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="services.html">サービス</a>
+      <a href="works.html">制作実績</a>
+      <a href="strength.html" class="active">私たちの強み</a>
+      <a href="about.html">会社概要</a>
+    </div>
+    <a href="index.html#cta" class="nav-cta"><span class="dot"></span>無料相談はこちら</a>
+    <button class="nav-burger" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <a href="services.html">サービス</a>
+    <a href="works.html">制作実績</a>
+    <a href="strength.html">私たちの強み</a>
+    <a href="about.html">会社概要</a>
+    <a href="index.html#cta">無料相談はこちら</a>
+  </div>
+</nav>
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <img class="deco" style="top:-40px;right:-60px;width:320px;opacity:.35;mix-blend-mode:multiply" src="assets/blob-green.png" alt="">
+  <img class="deco" style="bottom:-30px;left:-40px;width:200px;opacity:.3;mix-blend-mode:multiply" src="assets/halftone-purple.png" alt="">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">HOME</a>
+      <span class="sep">/</span>
+      <span>STRENGTH</span>
+    </div>
+    <p class="page-hero-en">STRENGTH</p>
+    <h1>「デザインだけ」では、<br><em>終わらせない。</em></h1>
+    <div class="page-hero-sub">
+      <p class="page-hero-lede">POPDOT STUDIO が選ばれる理由は、見た目の美しさだけではありません。戦略・設計・実装・改善を一気通貫で担い、事業の成果にコミットする姿勢にあります。</p>
+      <div class="page-hero-pillars">
+        <div class="pillar-chip">
+          <span class="p-icon">🧩</span>
+          <span>戦略から実装まで一気通貫</span>
+          <span class="p-num">01</span>
+        </div>
+        <div class="pillar-chip">
+          <span class="p-icon">⚡</span>
+          <span>スタートアップに合うスピード感</span>
+          <span class="p-num">02</span>
+        </div>
+        <div class="pillar-chip">
+          <span class="p-icon">📈</span>
+          <span>成果につながる設計</span>
+          <span class="p-num">03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW CARDS ===== -->
+<section class="overview-sec">
+  <img class="deco" style="top:0;right:-30px;width:240px;opacity:.5" src="assets/dotgrid-pink.png" alt="">
+  <img class="deco" style="bottom:-20px;left:-30px;width:180px;opacity:.4" src="assets/sparkle-blue.png" alt="">
+  <div class="wrap">
+    <p class="sec-en">WHY POPDOT</p>
+    <h2 class="sec-title">3つの約束</h2>
+    <p class="sec-lede">私たちが大切にしている、事業パートナーとしての3つのスタンス。</p>
+    <div class="str-grid">
+      <div class="str">
+        <span class="str-num">01</span>
+        <div class="str-badge">🧩</div>
+        <span class="str-hl"><span class="pip"></span>STRATEGY × DESIGN</span>
+        <h3>戦略から実装まで<br>一気通貫</h3>
+        <p>リサーチ・コンセプト設計・体験設計・実装までを一つのチームで担当。意思決定の速度を落とさずに品質を担保します。</p>
+        <a href="#detail-01" class="str-link">詳しく見る →</a>
+      </div>
+      <div class="str">
+        <span class="str-num">02</span>
+        <div class="str-badge">⚡</div>
+        <span class="str-hl"><span class="pip"></span>STARTUP SPEED</span>
+        <h3>スタートアップに合う<br>スピード感</h3>
+        <p>最短2週間でご提案可能。スピードと品質を両立する独自の制作プロセスで、事業成長のリズムに合わせます。</p>
+        <a href="#detail-02" class="str-link">詳しく見る →</a>
+      </div>
+      <div class="str">
+        <span class="str-num">03</span>
+        <div class="str-badge">📈</div>
+        <span class="str-hl"><span class="pip"></span>RESULT-DRIVEN</span>
+        <h3>伝わるだけでなく、<br>成果につながる設計</h3>
+        <p>KPI設計・データ計測まで踏み込み、成果にコミットするデザインを提供。納品後も継続的に改善します。</p>
+        <a href="#detail-03" class="str-link">詳しく見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAIL 01 ===== -->
+<section class="detail-sec" id="detail-01">
+  <img class="deco" style="top:-40px;right:-50px;width:280px;opacity:.35" src="assets/blob-pink.png" alt="">
+  <div class="wrap">
+    <div class="detail-inner">
+      <div class="detail-text">
+        <div class="detail-label">
+          <span class="detail-label-tag s1">STRENGTH 01</span>
+          <span class="detail-label-num">STRATEGY × DESIGN</span>
+        </div>
+        <h2>コンサル視点と<br>デザイン実装を<br><em>同じチームで。</em></h2>
+        <p class="detail-desc">
+          多くのデザイン会社は「作る」専門です。一方、戦略コンサルは「考える」専門で、実装は別会社に丸投げされます。
+          POPDOT では、ビジネス課題の整理からワイヤー・ビジュアル・コードまでを一貫して担当するため、受け渡しのロスがゼロ。
+          意思決定の速度をまったく落とさずに高品質な成果物を届けます。
+        </p>
+        <div class="proof-list s1">
+          <div class="proof-item">
+            <div class="proof-icon">🔍</div>
+            <div class="proof-body">
+              <h4>ユーザーリサーチ〜実装まで同一チーム</h4>
+              <p>インタビュー・競合分析・IA設計・UI・実装を同じメンバーが担当。認識ズレが発生しません。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">🗂️</div>
+            <div class="proof-body">
+              <h4>週次レポートで進捗を可視化</h4>
+              <p>毎週の定例MTGとSlackでの非同期コミュニケーションにより、クライアントとの認識を常に合わせます。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">🤝</div>
+            <div class="proof-body">
+              <h4>エンジニアとの連携がスムーズ</h4>
+              <p>Figmaのデザイントークンとコンポーネント設計で、開発側の実装コストを最小化します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual">
+        <img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=900&q=80" alt="戦略とデザイン">
+        <div class="detail-visual-overlay"></div>
+        <div class="detail-badge">STRATEGY × DESIGN</div>
+        <div class="detail-metric-row">
+          <div class="detail-metric">
+            <div class="detail-metric-num">100%</div>
+            <div class="detail-metric-lbl">一気通貫率</div>
+          </div>
+          <div class="detail-metric">
+            <div class="detail-metric-num">0回</div>
+            <div class="detail-metric-lbl">外注丸投げ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAIL 02 ===== -->
+<section class="detail-sec" id="detail-02">
+  <img class="deco" style="top:-30px;left:-50px;width:260px;opacity:.3" src="assets/blob-blue.png" alt="">
+  <div class="wrap">
+    <div class="detail-inner">
+      <div class="detail-text">
+        <div class="detail-label">
+          <span class="detail-label-tag s2">STRENGTH 02</span>
+          <span class="detail-label-num">STARTUP SPEED</span>
+        </div>
+        <h2>事業のリズムに<br>合わせた、<br><em>圧倒的な速度。</em></h2>
+        <p class="detail-desc">
+          スタートアップには「来週のピッチまでにデッキとサイトを用意したい」「先月の仮説をすぐ検証したい」という
+          リアルタイムのニーズがあります。私たちは独自の制作プロセスと豊富なコンポーネントライブラリにより、
+          通常の半分以下のリードタイムで高品質な成果物を届けます。
+        </p>
+        <div class="proof-list s2">
+          <div class="proof-item">
+            <div class="proof-icon">⚡</div>
+            <div class="proof-body">
+              <h4>最短2週間でLP初稿を提出</h4>
+              <p>独自のDesign Sprint フレームワークにより、発注から初稿まで最短14日。ヒアリング→リサーチ→ワイヤー→デザインを凝縮。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">🔄</div>
+            <div class="proof-body">
+              <h4>週1サイクルで仮説検証を回す</h4>
+              <p>デザインの仮説をA/Bテストで素早く検証。データが出たら翌週には次の改善を実装できます。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">📦</div>
+            <div class="proof-body">
+              <h4>スタートアップ専用コンポーネント群</h4>
+              <p>200以上のFigmaコンポーネントとコードベースにより、ゼロから作る工数を大幅削減しています。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="スピード感のあるチーム">
+        <div class="detail-visual-overlay"></div>
+        <div class="detail-badge">STARTUP SPEED</div>
+        <div class="detail-metric-row">
+          <div class="detail-metric">
+            <div class="detail-metric-num">14日</div>
+            <div class="detail-metric-lbl">最短リードタイム</div>
+          </div>
+          <div class="detail-metric">
+            <div class="detail-metric-num">200+</div>
+            <div class="detail-metric-lbl">コンポーネント数</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAIL 03 ===== -->
+<section class="detail-sec" id="detail-03">
+  <img class="deco" style="top:-40px;right:-50px;width:260px;opacity:.35" src="assets/blob-green.png" alt="">
+  <div class="wrap">
+    <div class="detail-inner">
+      <div class="detail-text">
+        <div class="detail-label">
+          <span class="detail-label-tag s3">STRENGTH 03</span>
+          <span class="detail-label-num">RESULT-DRIVEN</span>
+        </div>
+        <h2>見た目ではなく、<br><em>数字</em>にコミット<br>するデザイン。</h2>
+        <p class="detail-desc">
+          「きれいなサイトを作った」ではなく「CVRが28%上がった」「離脱率が41%下がった」という成果を届けることが私たちの仕事です。
+          デザイン着手前にKPIを定義し、実装後もデータを見ながら継続的に改善。納品で終わらない伴走型の支援を行います。
+        </p>
+        <div class="proof-list s3">
+          <div class="proof-item">
+            <div class="proof-icon">🎯</div>
+            <div class="proof-body">
+              <h4>着手前にKPIを定義</h4>
+              <p>「何を成功とするか」をプロジェクト開始前にすり合わせ。ゴールから逆算してデザインを設計します。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">📊</div>
+            <div class="proof-body">
+              <h4>GA4・Mixpanel との連携設計</h4>
+              <p>計測設計を含めたデザイン提案で、施策の効果をリアルタイムで可視化できる環境を構築します。</p>
+            </div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-icon">🔁</div>
+            <div class="proof-body">
+              <h4>月次レポートと継続改善</h4>
+              <p>リテーナー契約では毎月の成果レポートと改善提案をセットで提供。長期的な成長をサポートします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="データドリブンなデザイン">
+        <div class="detail-visual-overlay"></div>
+        <div class="detail-badge">RESULT-DRIVEN</div>
+        <div class="detail-metric-row">
+          <div class="detail-metric">
+            <div class="detail-metric-num">+28%</div>
+            <div class="detail-metric-lbl">平均CVR改善</div>
+          </div>
+          <div class="detail-metric">
+            <div class="detail-metric-num">98%</div>
+            <div class="detail-metric-lbl">リピート率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section class="numbers-sec">
+  <img class="deco" style="top:-30px;right:-60px;width:300px;opacity:.12" src="assets/halftone-blue.png" alt="">
+  <img class="deco" style="bottom:-40px;left:-50px;width:240px;opacity:.1" src="assets/dotgrid-purple.png" alt="">
+  <div class="wrap">
+    <p class="sec-en">BY THE NUMBERS</p>
+    <h2 class="sec-title" style="color:#fff">強みを証明する数字</h2>
+    <div class="numbers-grid">
+      <div class="num-item">
+        <div class="num-big">142</div>
+        <div class="num-label">累計支援プロジェクト数</div>
+        <div class="num-sub">Fintech・SaaS・D2C・ブランディングなど幅広い領域をカバー</div>
+      </div>
+      <div class="num-item">
+        <div class="num-big">14日</div>
+        <div class="num-label">最短納品リードタイム</div>
+        <div class="num-sub">ヒアリングから初稿提出まで最短14日を実現</div>
+      </div>
+      <div class="num-item">
+        <div class="num-big">4.9</div>
+        <div class="num-label">クライアント満足度（5点満点）</div>
+        <div class="num-sub">直近50プロジェクトの平均スコア。品質と速度を両立</div>
+      </div>
+      <div class="num-item">
+        <div class="num-big">98%</div>
+        <div class="num-label">リピート・継続率</div>
+        <div class="num-sub">一度依頼したクライアントのほぼ全員が継続または追加発注</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section class="approach-sec">
+  <img class="deco" style="top:-20px;right:-40px;width:220px;opacity:.4;mix-blend-mode:multiply" src="assets/sparkle-pink.png" alt="">
+  <div class="wrap">
+    <div class="approach-grid">
+      <div class="approach-intro">
+        <p class="sec-en">HOW WE WORK</p>
+        <h2 class="sec-title">私たちの<br>進め方</h2>
+        <p>スタートアップの時間と予算を最大限に活かすため、ムダのない5ステップのプロセスで進めます。</p>
+      </div>
+      <div class="approach-steps">
+        <div class="approach-step">
+          <div class="step-num-wrap">
+            <div class="step-circle">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-week">WEEK 1</span>
+            <h3>ヒアリング & リサーチ</h3>
+            <p>事業課題・ターゲット・競合環境を深掘り。「何を作るか」より「なぜ作るか」を最初に言語化します。</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num-wrap">
+            <div class="step-circle">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-week">WEEK 1–2</span>
+            <h3>コンセプト & 情報設計</h3>
+            <p>ブランドの世界観とページ構造を設計。ワイヤーフレームをベースに方向性を合意します。</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num-wrap">
+            <div class="step-circle">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-week">WEEK 2–3</span>
+            <h3>ビジュアルデザイン</h3>
+            <p>Figmaで高品質なUIを制作。1–2回のフィードバックサイクルで最終デザインに仕上げます。</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num-wrap">
+            <div class="step-circle">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-week">WEEK 3–4</span>
+            <h3>実装 & 計測設定</h3>
+            <p>コーディング・STUDIO実装・GA4設定まで一貫して対応。計測の準備が整った状態でリリースします。</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num-wrap">
+            <div class="step-circle">5</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-week">LAUNCH 〜</span>
+            <h3>公開後の継続改善</h3>
+            <p>公開後もデータを見ながら改善を繰り返します。月次レポート付きのリテーナー契約で長期伴走も可能です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOICE ===== -->
+<section class="voice-sec">
+  <img class="deco" style="top:-30px;right:-40px;width:240px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-lavender.png" alt="">
+  <div class="wrap">
+    <p class="sec-en">CLIENT VOICE</p>
+    <h2 class="sec-title">クライアントの声</h2>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">「戦略から入ってくれるので、ただのデザイン会社とは次元が違います。ヒアリングの段階で自分たちが気づいていなかった課題を指摘してくれました。」</p>
+        <div class="voice-footer">
+          <img class="voice-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="">
+          <div>
+            <div class="voice-name">田中 雄一 様</div>
+            <div class="voice-role">CEO / Fintech スタートアップ</div>
+          </div>
+          <span class="voice-tag fintech">FINTECH</span>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">「スピードに驚きました。発注から2週間でLPの初稿が上がってきて、その翌週には本番公開できました。品質も申し分なしです。」</p>
+        <div class="voice-footer">
+          <img class="voice-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="">
+          <div>
+            <div class="voice-name">佐藤 麻衣 様</div>
+            <div class="voice-role">CMO / SaaS 企業</div>
+          </div>
+          <span class="voice-tag saas">SAAS</span>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">「リリース後も月次で改善提案をくれるので、継続的に数字が伸びています。デザインに投資した価値がはっきりと数字に出ていて感動しています。」</p>
+        <div class="voice-footer">
+          <img class="voice-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="">
+          <div>
+            <div class="voice-name">山田 彩香 様</div>
+            <div class="voice-role">代表取締役 / D2C ブランド</div>
+          </div>
+          <span class="voice-tag d2c">D2C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-sec">
+  <img class="deco" style="top:-40px;right:-50px;width:260px;opacity:.35;mix-blend-mode:multiply" src="assets/halftone-pink.png" alt="">
+  <img class="deco" style="bottom:-50px;left:-40px;width:240px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-pink.png" alt="">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="deco" style="top:20px;right:260px;width:48px;opacity:.35;mix-blend-mode:overlay" src="assets/sparkle-yellow.png" alt="">
+      <div class="cta-text">
+        <h2>まず、話を聞いてください。<br>それだけで変わることがあります。</h2>
+        <p>初回30分のヒアリングは無料です。課題の整理だけでも大歓迎。</p>
+        <div class="cta-chips">
+          <span class="cta-chip">✓ 初回無料</span>
+          <span class="cta-chip">✓ オンライン対応</span>
+          <span class="cta-chip">✓ 全国対応</span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#cta" class="btn-w"><span class="ic">📅</span>無料相談を予約する</a>
+        <a href="works.html" class="btn-b"><span class="ic">✦</span>制作実績を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft">
+        <a href="index.html" class="logo">
+          <span class="logo-mark"></span>
+          <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+        </a>
+        <p class="t">想いを、形に変える。<br>スタートアップのためのブランド × プロダクトデザインスタジオ。</p>
+      </div>
+      <div class="ft">
+        <h5>SERVICE</h5>
+        <ul>
+          <li><a href="services.html#brand">ブランド設計</a></li>
+          <li><a href="services.html#uiux">UI / UXデザイン</a></li>
+          <li><a href="services.html#lp">LP / Web制作</a></li>
+          <li><a href="services.html#retainer">クリエイティブ伴走</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>COMPANY</h5>
+        <ul>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="works.html">制作実績</a></li>
+          <li><a href="strength.html">私たちの強み</a></li>
+          <li><a href="#">採用情報</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>CONTACT</h5>
+        <ul>
+          <li>hello@popdot.studio</li>
+          <li>03 - 0000 - 0000</li>
+          <li>東京都渋谷区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 POPDOT STUDIO INC.</span>
+      <span>PRIVACY · TERMS · COOKIE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.querySelector('.nav-burger');
+  const mobileNav = document.querySelector('.nav-mobile');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileNav.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>

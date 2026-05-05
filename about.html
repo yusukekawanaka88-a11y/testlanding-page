@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会社概要 — POPDOT Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF3D8A;--pink-soft:#FFDCE9;
+    --blue:#4A6CF7;--blue-soft:#DCE3FF;
+    --lav:#B5A8FF;--lav-soft:#F0EEFF;
+    --peach:#FFD3B8;--orange:#FF7A3C;
+    --green:#C5F26C;--yellow:#FFD93D;
+    --ink:#1A1530;--ink-2:#5A5570;
+    --line:#E9E5DA;--bg:#FCFAF7;--bg-2:#F5F1E8;
+    --grad-cta:linear-gradient(95deg,#FF3D8A 0%,#FF7A3C 55%,#FFB347 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Plus Jakarta Sans",system-ui,sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%;user-select:none}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+  .deco{position:absolute;pointer-events:none;z-index:1}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(252,250,247,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.04)}
+  .nav-inner{display:flex;align-items:center;gap:28px;height:76px;max-width:1240px;margin:0 auto;padding:0 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;margin-right:auto}
+  .logo-mark{width:34px;height:34px;border-radius:12px;background:var(--grad-cta);position:relative;box-shadow:0 6px 18px -6px rgba(255,61,138,.6);flex-shrink:0}
+  .logo-mark::after{content:"";position:absolute;inset:8px 6px 6px 8px;border-radius:50%;background:#fff;opacity:.92;clip-path:polygon(60% 0,100% 40%,80% 100%,20% 90%,0 50%,30% 10%)}
+  .logo-name{font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+  .logo-tag{font-size:10px;color:var(--ink-2);letter-spacing:.18em;font-weight:700}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500}
+  .nav-links a{padding:6px 2px;transition:color .15s}
+  .nav-links a:hover,.nav-links a.active{color:var(--pink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--grad-cta);color:#fff;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 8px 22px -8px rgba(255,61,138,.6);transition:transform .18s,box-shadow .18s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(255,61,138,.7)}
+  .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:#fff}
+  .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;cursor:pointer;padding:8px;border-radius:8px;transition:background .15s}
+  .nav-burger:hover{background:var(--bg-2)}
+  .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-mobile{display:none;position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--bg);padding:28px 24px;flex-direction:column;gap:4px;z-index:49;overflow-y:auto}
+  .nav-mobile.open{display:flex}
+  .nav-mobile a{font-size:18px;font-weight:600;padding:14px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav-mobile a:last-child{border-bottom:none;margin-top:16px;background:var(--grad-cta);color:#fff;border-radius:999px;text-align:center;padding:18px;font-size:16px}
+
+  /* ===== PAGE HERO ===== */
+  .page-hero{padding:80px 0 88px;position:relative;overflow:hidden}
+  .breadcrumb{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink-2);margin-bottom:32px}
+  .breadcrumb a{color:var(--ink-2);transition:color .15s}
+  .breadcrumb a:hover{color:var(--pink)}
+  .breadcrumb .sep{opacity:.4}
+  .page-hero-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:13px;letter-spacing:.28em;color:var(--blue);margin-bottom:16px}
+  .page-hero h1{font-size:64px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .page-hero h1 em{font-style:normal;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero-lede{font-size:15px;line-height:2.1;color:var(--ink-2);max-width:540px;margin-top:24px}
+
+  /* ===== MISSION ===== */
+  .mission-sec{padding:100px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .mission-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+  .mission-text .sec-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;letter-spacing:.3em;color:var(--pink);margin-bottom:14px}
+  .mission-text h2{font-size:40px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+  .mission-text h2 em{font-style:normal;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mission-text p{font-size:14px;line-height:2.2;color:var(--ink-2);margin-top:24px}
+  .mission-values{display:flex;flex-direction:column;gap:16px;margin-top:36px}
+  .mv{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+  .mv-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+  .mv:nth-child(1) .mv-icon{background:var(--pink-soft)}
+  .mv:nth-child(2) .mv-icon{background:var(--blue-soft)}
+  .mv:nth-child(3) .mv-icon{background:#E8FFC8}
+  .mv-body h4{font-size:14px;font-weight:800;margin-bottom:4px}
+  .mv-body p{font-size:12px;color:var(--ink-2);line-height:1.8}
+  .mission-visual{position:relative;height:480px;border-radius:32px;overflow:hidden}
+  .mission-visual img{width:100%;height:100%;object-fit:cover}
+  .mission-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,21,48,.7) 100%)}
+  .mission-caption{position:absolute;bottom:28px;left:28px;right:28px;color:#fff}
+  .mission-caption p{font-size:13px;opacity:.75;margin-bottom:6px;font-weight:600;letter-spacing:.06em}
+  .mission-caption h3{font-size:22px;font-weight:800;line-height:1.4}
+
+  /* ===== OVERVIEW TABLE ===== */
+  .overview-sec{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
+  .sec-en{font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px;letter-spacing:.3em;color:var(--pink);margin-bottom:14px}
+  .sec-title{font-size:40px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-bottom:48px}
+  .overview-table{width:100%;border-collapse:collapse;position:relative;z-index:2}
+  .overview-table tr{border-bottom:1px solid var(--line)}
+  .overview-table tr:first-child{border-top:1px solid var(--line)}
+  .overview-table th{width:220px;padding:24px 0;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ink-2);text-align:left;vertical-align:top;white-space:nowrap}
+  .overview-table td{padding:24px 0 24px 32px;font-size:14px;line-height:2;color:var(--ink)}
+  .overview-table td a{color:var(--blue);text-decoration:underline;text-decoration-color:rgba(74,108,247,.3)}
+  .overview-table td a:hover{text-decoration-color:var(--blue)}
+
+  /* ===== TEAM ===== */
+  .team-sec{padding:100px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;position:relative;z-index:2}
+  .member{background:#fff;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+  .member-photo{height:260px;position:relative;overflow:hidden}
+  .member-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .member-photo-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,21,48,.5) 100%)}
+  .member-body{padding:24px 26px 28px}
+  .member-role{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--pink);margin-bottom:8px}
+  .member-name{font-size:20px;font-weight:800;margin-bottom:10px}
+  .member-name span{font-size:12px;font-weight:600;color:var(--ink-2);margin-left:8px;letter-spacing:.08em}
+  .member-bio{font-size:13px;line-height:1.9;color:var(--ink-2)}
+  .member-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .member-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+
+  /* ===== HISTORY ===== */
+  .history-sec{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
+  .history-inner{display:grid;grid-template-columns:300px 1fr;gap:80px;align-items:start;position:relative;z-index:2}
+  .history-intro p{font-size:14px;line-height:2.1;color:var(--ink-2);margin-top:20px}
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl-item{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+  .tl-item:first-child{padding-top:0}
+  .tl-item:last-child{border-bottom:none}
+  .tl-year{font-family:"Plus Jakarta Sans";font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--pink);padding-top:4px}
+  .tl-content h4{font-size:15px;font-weight:800;margin-bottom:6px}
+  .tl-content p{font-size:13px;line-height:1.85;color:var(--ink-2)}
+  .tl-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);margin-bottom:8px}
+
+  /* ===== OFFICE ===== */
+  .office-sec{padding:100px 0;background:var(--bg-2);position:relative;overflow:hidden}
+  .office-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;position:relative;z-index:2}
+  .office-photo{border-radius:28px;overflow:hidden;height:360px}
+  .office-photo img{width:100%;height:100%;object-fit:cover}
+  .office-info p.lead{font-size:15px;line-height:2.1;color:var(--ink-2);margin-top:20px;margin-bottom:32px}
+  .office-dl{display:flex;flex-direction:column;gap:16px}
+  .office-dl dt{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink-2);margin-bottom:4px}
+  .office-dl dd{font-size:14px;font-weight:500;line-height:1.7}
+  .office-dl .pair{margin-bottom:12px}
+  .map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 24px;background:var(--ink);color:#fff;border-radius:999px;font-size:13px;font-weight:700;transition:opacity .18s}
+  .map-btn:hover{opacity:.8}
+
+  /* ===== CTA ===== */
+  .cta-sec{padding:100px 0 120px;background:var(--bg);position:relative;overflow:hidden}
+  .cta-card{background:var(--grad-cta);border-radius:36px;padding:64px 72px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,61,138,.4)}
+  .cta-text h2{font-size:36px;font-weight:800;line-height:1.35;letter-spacing:-.005em}
+  .cta-text p{margin-top:14px;font-size:15px;opacity:.92;line-height:1.8}
+  .cta-chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .cta-chip{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+  .btn-w{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:#fff;color:var(--ink);border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
+  .btn-w:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(0,0,0,.32)}
+  .btn-b{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;transition:background .18s}
+  .btn-b:hover{background:rgba(255,255,255,.28)}
+  .btn-w .ic,.btn-b .ic{font-size:16px}
+
+  /* ===== FOOTER ===== */
+  footer{background:#1A1530;color:#fff;padding:72px 0 0}
+  .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  .ft h5{font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.4);margin-bottom:20px}
+  .ft ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ft li{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5}
+  .ft a{color:rgba(255,255,255,.65);transition:color .15s}
+  .ft a:hover{color:#fff}
+  .ft .t{font-size:13px;color:rgba(255,255,255,.5);line-height:1.9;margin-top:18px;max-width:220px}
+  .ft-bot{margin-top:48px;padding:24px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.35)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .page-hero h1{font-size:52px}
+    .mission-inner{grid-template-columns:1fr;gap:48px}
+    .mission-visual{height:320px}
+    .history-inner{grid-template-columns:1fr;gap:40px}
+    .office-inner{grid-template-columns:1fr;gap:40px}
+    .office-photo{height:280px}
+    .team-grid{grid-template-columns:repeat(2,1fr)}
+    .cta-card{grid-template-columns:1fr;gap:36px;padding:48px 40px}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+  }
+  @media(max-width:768px){
+    .wrap{padding:0 20px}
+    .nav-inner{padding:0 20px}
+    .nav-links,.nav-cta{display:none}
+    .nav-burger{display:flex}
+    .page-hero{padding:48px 0 56px}
+    .page-hero h1{font-size:40px}
+    .mission-sec,.overview-sec,.team-sec,.history-sec,.office-sec{padding:72px 0}
+    .sec-title{font-size:32px;margin-bottom:36px}
+    .team-grid{grid-template-columns:1fr}
+    .overview-table th{width:120px;font-size:11px}
+    .overview-table td{padding-left:16px}
+    .cta-sec{padding:72px 0 80px}
+    .cta-card{padding:36px 28px}
+    .cta-text h2{font-size:28px}
+    .ft-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .page-hero h1{font-size:32px}
+    .cta-actions{width:100%}
+    .btn-w,.btn-b{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"></span>
+      <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="services.html">サービス</a>
+      <a href="works.html">制作実績</a>
+      <a href="strength.html">私たちの強み</a>
+      <a href="about.html" class="active">会社概要</a>
+    </div>
+    <a href="index.html#cta" class="nav-cta"><span class="dot"></span>無料相談はこちら</a>
+    <button class="nav-burger" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <a href="services.html">サービス</a>
+    <a href="works.html">制作実績</a>
+    <a href="strength.html">私たちの強み</a>
+    <a href="about.html">会社概要</a>
+    <a href="index.html#cta">無料相談はこちら</a>
+  </div>
+</nav>
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <img class="deco" style="top:-50px;right:-60px;width:320px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-lavender.png" alt="">
+  <img class="deco" style="bottom:-20px;left:-40px;width:200px;opacity:.3;mix-blend-mode:multiply" src="assets/halftone-blue.png" alt="">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">HOME</a>
+      <span class="sep">/</span>
+      <span>ABOUT</span>
+    </div>
+    <p class="page-hero-en">ABOUT US</p>
+    <h1>デザインで、<br>事業を前に<em>進める。</em></h1>
+    <p class="page-hero-lede">POPDOT STUDIO は、スタートアップ・成長企業のブランドとプロダクトを、戦略からデザイン・実装まで一気通貫で支援するクリエイティブスタジオです。</p>
+  </div>
+</section>
+
+<!-- ===== MISSION ===== -->
+<section class="mission-sec">
+  <img class="deco" style="top:-40px;right:-50px;width:260px;opacity:.4" src="assets/blob-pink.png" alt="">
+  <img class="deco" style="bottom:-30px;left:-40px;width:220px;opacity:.35" src="assets/dotgrid-blue.png" alt="">
+  <div class="wrap">
+    <div class="mission-inner">
+      <div class="mission-text">
+        <p class="sec-en">MISSION</p>
+        <h2>想いを、<br><em>形に変える。</em></h2>
+        <p>すべての事業には、伝えたい想いがある。私たちはその想いを起点に、ターゲットに届くブランドと体験をつくります。<br><br>「きれいなだけ」ではなく「成果につながる」デザインを。見た目の美しさと事業上の意味を両立することが、私たちの存在意義です。</p>
+        <div class="mission-values">
+          <div class="mv">
+            <div class="mv-icon">🧩</div>
+            <div class="mv-body">
+              <h4>事業にコミットする</h4>
+              <p>KPIを共有し、デザインの意思決定を常に事業成果に紐づけます。</p>
+            </div>
+          </div>
+          <div class="mv">
+            <div class="mv-icon">⚡</div>
+            <div class="mv-body">
+              <h4>スピードを武器にする</h4>
+              <p>スタートアップのリズムに合わせた制作プロセスで、機会を逃さない。</p>
+            </div>
+          </div>
+          <div class="mv">
+            <div class="mv-icon">🤝</div>
+            <div class="mv-body">
+              <h4>長く伴走する</h4>
+              <p>納品で終わらず、公開後も継続的に改善し続けるパートナーでありたい。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mission-visual">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="オフィスの様子">
+        <div class="mission-visual-overlay"></div>
+        <div class="mission-caption">
+          <p>POPDOT STUDIO · SHIBUYA TOKYO</p>
+          <h3>「デザインだけ」では、<br>終わらせない。</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW TABLE ===== -->
+<section class="overview-sec">
+  <img class="deco" style="top:-20px;right:-40px;width:200px;opacity:.4;mix-blend-mode:multiply" src="assets/sparkle-pink.png" alt="">
+  <div class="wrap">
+    <p class="sec-en">COMPANY INFO</p>
+    <h2 class="sec-title">会社概要</h2>
+    <table class="overview-table">
+      <tr>
+        <th>会社名</th>
+        <td>POPDOT STUDIO 株式会社</td>
+      </tr>
+      <tr>
+        <th>設立</th>
+        <td>2021年4月</td>
+      </tr>
+      <tr>
+        <th>代表取締役</th>
+        <td>山本 蒼太（Sota Yamamoto）</td>
+      </tr>
+      <tr>
+        <th>所在地</th>
+        <td>〒150-0043　東京都渋谷区道玄坂2丁目10番7号<br>新大宗ビル4号館 8F</td>
+      </tr>
+      <tr>
+        <th>事業内容</th>
+        <td>ブランド設計・UI/UXデザイン・LP/Webサイト制作<br>プロダクトデザイン・クリエイティブ伴走支援</td>
+      </tr>
+      <tr>
+        <th>資本金</th>
+        <td>500万円</td>
+      </tr>
+      <tr>
+        <th>従業員数</th>
+        <td>12名（業務委託含む）</td>
+      </tr>
+      <tr>
+        <th>主要取引先</th>
+        <td>Fintech・SaaS・D2C・ヘルスケア・HRテック領域のスタートアップ〜上場企業</td>
+      </tr>
+      <tr>
+        <th>メールアドレス</th>
+        <td><a href="mailto:hello@popdot.studio">hello@popdot.studio</a></td>
+      </tr>
+      <tr>
+        <th>電話番号</th>
+        <td>03 - 0000 - 0000（平日 10:00〜18:00）</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="team-sec">
+  <img class="deco" style="top:-30px;right:-50px;width:250px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-orange.png" alt="">
+  <img class="deco" style="bottom:-20px;left:-40px;width:200px;opacity:.35;mix-blend-mode:multiply" src="assets/halftone-purple.png" alt="">
+  <div class="wrap">
+    <p class="sec-en">TEAM</p>
+    <h2 class="sec-title">メンバー</h2>
+    <div class="team-grid">
+      <div class="member">
+        <div class="member-photo">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="山本 蒼太">
+          <div class="member-photo-overlay"></div>
+        </div>
+        <div class="member-body">
+          <div class="member-role">CEO / Creative Director</div>
+          <div class="member-name">山本 蒼太 <span>Sota Yamamoto</span></div>
+          <p class="member-bio">大手広告代理店でのブランド戦略、SaaS企業でのUXデザインを経て独立。ビジネスとデザインの橋渡し役として、10年以上のキャリアを持つ。</p>
+          <div class="member-tags">
+            <span class="member-tag">Brand Strategy</span>
+            <span class="member-tag">UX Design</span>
+            <span class="member-tag">Art Direction</span>
+          </div>
+        </div>
+      </div>
+      <div class="member">
+        <div class="member-photo">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="田中 莉奈">
+          <div class="member-photo-overlay"></div>
+        </div>
+        <div class="member-body">
+          <div class="member-role">Head of Design</div>
+          <div class="member-name">田中 莉奈 <span>Rina Tanaka</span></div>
+          <p class="member-bio">Fintech・ヘルスケア領域を中心に、プロダクトデザインとデザインシステム構築を専門とする。データドリブンな改善を得意とする。</p>
+          <div class="member-tags">
+            <span class="member-tag">Product Design</span>
+            <span class="member-tag">Design System</span>
+            <span class="member-tag">Figma</span>
+          </div>
+        </div>
+      </div>
+      <div class="member">
+        <div class="member-photo">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="佐藤 健">
+          <div class="member-photo-overlay"></div>
+        </div>
+        <div class="member-body">
+          <div class="member-role">Tech Lead / Engineer</div>
+          <div class="member-name">佐藤 健 <span>Ken Sato</span></div>
+          <p class="member-bio">フロントエンドエンジニアとしてスタートアップ3社のCTO職を経験。デザインを忠実に実装しながら、パフォーマンスと保守性を両立する。</p>
+          <div class="member-tags">
+            <span class="member-tag">Frontend</span>
+            <span class="member-tag">React / Next.js</span>
+            <span class="member-tag">STUDIO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTORY ===== -->
+<section class="history-sec">
+  <img class="deco" style="top:-20px;right:-30px;width:220px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-blue.png" alt="">
+  <div class="wrap">
+    <div class="history-inner">
+      <div class="history-intro">
+        <p class="sec-en">HISTORY</p>
+        <h2 class="sec-title" style="margin-bottom:0">沿革</h2>
+        <p>フリーランスとしての活動から始まり、スタートアップに特化したスタジオとして成長してきた歩みを紹介します。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2019</div>
+          <div class="tl-content">
+            <span class="tl-badge">✦ START</span>
+            <h4>フリーランスとして活動開始</h4>
+            <p>代表・山本がフリーランスのUI/UXデザイナーとして独立。Fintech・SaaS領域を中心に支援を開始。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2021</div>
+          <div class="tl-content">
+            <span class="tl-badge" style="background:var(--blue-soft);color:var(--blue)">✦ FOUNDED</span>
+            <h4>POPDOT STUDIO 株式会社 設立</h4>
+            <p>東京・渋谷にてチームを組成し法人化。「スタートアップのためのデザインスタジオ」として本格始動。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2022</div>
+          <div class="tl-content">
+            <h4>累計支援社数 50社を突破</h4>
+            <p>D2C・HRテック領域への展開を開始。デザインシステム構築サービスをラインナップに追加。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2023</div>
+          <div class="tl-content">
+            <h4>クリエイティブ伴走プランを開始</h4>
+            <p>月次契約でデザインを継続支援するリテーナープランを導入。リピート率 95% を達成。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-content">
+            <h4>チーム12名体制へ拡大・渋谷オフィス移転</h4>
+            <p>エンジニア・コピーライター・マーケターを迎えフルサービス化。より包括的な支援が可能に。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2025</div>
+          <div class="tl-content">
+            <span class="tl-badge" style="background:#E8FFC8;color:#3A6A00">✦ NOW</span>
+            <h4>累計支援プロジェクト 142件突破</h4>
+            <p>クライアント満足度 4.9 / 5.0、リピート率 98% を維持しながら事業を継続拡大中。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFICE ===== -->
+<section class="office-sec">
+  <img class="deco" style="top:-30px;left:-40px;width:220px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-peach.png" alt="">
+  <div class="wrap">
+    <div class="office-inner">
+      <div class="office-photo">
+        <img src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=900&q=80" alt="オフィス">
+      </div>
+      <div class="office-info">
+        <p class="sec-en">ACCESS</p>
+        <h2 class="sec-title" style="margin-bottom:0">オフィス</h2>
+        <p class="lead">渋谷駅から徒歩5分。打ち合わせはオンライン・対面どちらも歓迎です。お気軽にお越しください。</p>
+        <div class="office-dl">
+          <div class="pair">
+            <dt>所在地</dt>
+            <dd>〒150-0043　東京都渋谷区道玄坂2丁目10番7号<br>新大宗ビル4号館 8F</dd>
+          </div>
+          <div class="pair">
+            <dt>最寄り駅</dt>
+            <dd>JR・東急・地下鉄 渋谷駅 徒歩5分</dd>
+          </div>
+          <div class="pair">
+            <dt>営業時間</dt>
+            <dd>平日 10:00〜18:00（土日祝 休）</dd>
+          </div>
+          <div class="pair">
+            <dt>電話</dt>
+            <dd>03 - 0000 - 0000</dd>
+          </div>
+        </div>
+        <a href="#" class="map-btn">📍 Google マップで見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-sec">
+  <img class="deco" style="top:-40px;right:-50px;width:260px;opacity:.35;mix-blend-mode:multiply" src="assets/halftone-pink.png" alt="">
+  <img class="deco" style="bottom:-50px;left:-40px;width:240px;opacity:.4;mix-blend-mode:multiply" src="assets/blob-pink.png" alt="">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="deco" style="top:20px;right:260px;width:48px;opacity:.35;mix-blend-mode:overlay" src="assets/sparkle-yellow.png" alt="">
+      <div class="cta-text">
+        <h2>まずは、お気軽に<br>ご相談ください。</h2>
+        <p>初回30分のヒアリングは無料です。どんな段階からでも歓迎です。</p>
+        <div class="cta-chips">
+          <span class="cta-chip">✓ 初回無料</span>
+          <span class="cta-chip">✓ オンライン対応</span>
+          <span class="cta-chip">✓ 全国対応</span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#cta" class="btn-w"><span class="ic">📅</span>無料相談を予約する</a>
+        <a href="works.html" class="btn-b"><span class="ic">✦</span>制作実績を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft">
+        <a href="index.html" class="logo">
+          <span class="logo-mark"></span>
+          <span><span class="logo-name">POPDOT</span><span class="logo-tag">&nbsp; STUDIO</span></span>
+        </a>
+        <p class="t">想いを、形に変える。<br>スタートアップのためのブランド × プロダクトデザインスタジオ。</p>
+      </div>
+      <div class="ft">
+        <h5>SERVICE</h5>
+        <ul>
+          <li><a href="services.html#brand">ブランド設計</a></li>
+          <li><a href="services.html#uiux">UI / UXデザイン</a></li>
+          <li><a href="services.html#lp">LP / Web制作</a></li>
+          <li><a href="services.html#retainer">クリエイティブ伴走</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>COMPANY</h5>
+        <ul>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="works.html">制作実績</a></li>
+          <li><a href="strength.html">私たちの強み</a></li>
+          <li><a href="#">採用情報</a></li>
+        </ul>
+      </div>
+      <div class="ft">
+        <h5>CONTACT</h5>
+        <ul>
+          <li>hello@popdot.studio</li>
+          <li>03 - 0000 - 0000</li>
+          <li>東京都渋谷区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 POPDOT STUDIO INC.</span>
+      <span>PRIVACY · TERMS · COOKIE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.querySelector('.nav-burger');
+  const mobileNav = document.querySelector('.nav-mobile');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileNav.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
